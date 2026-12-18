@@ -39,7 +39,13 @@
   --ly-scale: 1.12;
 }
 
-/* Clean hero bust cutout — no backdrop box, no floating badge */
+/* Clean hero shoulder-up cutout — no backdrop box, no floating badge */
+.hero--split .hero__grid {
+  align-items: center;
+}
+.hero--split .hero__text {
+  align-self: center;
+}
 .hero--split .hero__media.hero__media--cutout {
   background: transparent;
   border-radius: 0;
@@ -47,17 +53,35 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  height: auto;
   border-bottom: 1px solid var(--line);
 }
 .hero--split .hero__media.hero__media--cutout > img {
   position: static;
   width: auto;
-  max-width: 100%;
-  height: 100%;
-  max-height: min(680px, calc(100svh - var(--nav) - 72px));
+  max-width: min(500px, 100%);
+  height: auto;
+  max-height: min(540px, calc(100svh - var(--nav) - 112px));
   object-fit: contain;
   object-position: 50% 100%;
-  filter: drop-shadow(0 18px 28px rgba(20, 26, 36, 0.10));
+  filter: drop-shadow(0 16px 26px rgba(20, 26, 36, 0.10));
+}
+
+/* Tactile micro-interactions for all buttons */
+.btn {
+  transition: transform 160ms cubic-bezier(.34, 1.56, .64, 1), background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0) scale(0.96);
+}
+.btn--primary:hover {
+  box-shadow: 0 6px 18px rgba(15, 76, 129, 0.22);
+}
+.btn--primary:active {
+  box-shadow: 0 2px 6px rgba(15, 76, 129, 0.14);
 }
 
 /* Natural content flow for rich showcase sections */
@@ -90,13 +114,17 @@ main > section.section--auto {
   cursor: pointer;
   color: var(--ink);
   font-family: var(--font-text);
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: transform 160ms cubic-bezier(.34, 1.56, .64, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
 .proj-tab:hover {
   background: var(--surface);
+  transform: translateX(3px);
+}
+.proj-tab:active {
+  transform: translateX(1px) scale(0.985);
 }
 .proj-tab:focus-visible {
   outline: 2px solid var(--accent);
@@ -198,16 +226,25 @@ main > section.section--auto {
 .story-panel[data-stage-theme="light"] .story-seg__fill {
   background: #141a24;
 }
+@keyframes storyFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+@keyframes storyPop {
+  0% { box-shadow: 0 0 0 0 rgba(15, 76, 129, 0.38); }
+  100% { box-shadow: 0 0 0 10px rgba(15, 76, 129, 0); }
+}
 .story-seg.is-done .story-seg__fill {
   width: 100%;
+  animation: none;
 }
 .story-seg.is-active .story-seg__fill {
-  width: 100%;
-  transition: width 3.8s linear;
+  width: 0%;
+  animation: storyFill 3.8s linear forwards;
+  animation-play-state: running;
 }
 .story-panel.is-paused .story-seg.is-active .story-seg__fill {
-  transition: none;
-  width: 55%;
+  animation-play-state: paused;
 }
 
 .story-controls {
@@ -228,8 +265,9 @@ main > section.section--auto {
 }
 .story-play {
   appearance: none;
-  width: 34px;
-  height: 34px;
+  position: relative;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: #ffffff;
@@ -238,10 +276,55 @@ main > section.section--auto {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: transform 180ms cubic-bezier(.34, 1.56, .64, 1), border-color 180ms ease, background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 .story-play:hover {
   border-color: var(--accent);
+  transform: scale(1.07);
+  box-shadow: 0 4px 12px rgba(20, 26, 36, 0.10);
+}
+.story-play:active {
+  transform: scale(0.88);
+}
+.story-play:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.story-play.is-paused {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.story-play.is-paused:hover {
+  background: #0c3d68;
+  border-color: #0c3d68;
+}
+.story-play.is-pop {
+  animation: storyPop 360ms ease-out;
+}
+.story-play__icon {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  transition: opacity 200ms ease, transform 240ms cubic-bezier(.34, 1.56, .64, 1);
+  pointer-events: none;
+}
+.story-play__icon--pause {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+.story-play__icon--play {
+  opacity: 0;
+  transform: scale(0.55) rotate(-45deg);
+  margin-left: 1.5px;
+}
+.story-play.is-paused .story-play__icon--pause {
+  opacity: 0;
+  transform: scale(0.55) rotate(45deg);
+}
+.story-play.is-paused .story-play__icon--play {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
 }
 .story-step-btn {
   appearance: none;
@@ -251,19 +334,29 @@ main > section.section--auto {
   font-family: var(--font-text);
   font-size: 13px;
   font-weight: 500;
-  padding: 6px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: transform 160ms cubic-bezier(.34, 1.56, .64, 1), background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 .story-step-btn:hover {
   color: var(--ink);
-  border-color: rgba(20, 26, 36, 0.3);
+  border-color: rgba(20, 26, 36, 0.35);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(20, 26, 36, 0.06);
+}
+.story-step-btn:active {
+  transform: scale(0.94);
+}
+.story-step-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .story-step-btn[aria-current="step"] {
   background: var(--ink);
   color: #ffffff;
   border-color: var(--ink);
+  box-shadow: 0 3px 10px rgba(20, 26, 36, 0.14);
 }
 .story-caption {
   font-size: 13px;
@@ -406,9 +499,17 @@ a.proj-frame:hover img { transform: scale(1.02); }
 footer.closing a { transition: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  .story-slide, .story-panel, .story-seg.is-active .story-seg__fill {
+  .story-slide, .story-panel, .story-play__icon, .btn, .proj-tab, .story-play, .story-step-btn {
     transition: none !important;
+  }
+  .story-slide, .btn:hover, .btn:active, .proj-tab:hover, .proj-tab:active, .story-play:hover, .story-play:active, .story-step-btn:hover, .story-step-btn:active {
     transform: none !important;
+  }
+  .story-seg.is-active .story-seg__fill, .story-play.is-pop {
+    animation: none !important;
+  }
+  .story-seg.is-active .story-seg__fill {
+    width: 100%;
   }
 }
 
@@ -447,8 +548,8 @@ footer.closing a { transition: none !important; }
   .hero--split .hero__kicker { margin-bottom: 8px; }
   .hero--split .hero__lead { margin-top: 12px; font-size: 16px; line-height: 1.45; }
   .hero--split .btn-row { margin-top: 16px; gap: 8px; }
-  .hero--split .hero__media.hero__media--cutout { margin-top: 24px; min-height: 280px; max-height: 360px; }
-  .hero--split .hero__media.hero__media--cutout > img { max-height: 350px; }
+  .hero--split .hero__media.hero__media--cutout { margin-top: 24px; min-height: 240px; max-height: 310px; }
+  .hero--split .hero__media.hero__media--cutout > img { max-height: 300px; }
   .story-controls { padding: 12px 14px; }
   .story-info { padding: 18px 16px 20px; }
   .proj-frame { height: 280px; margin-top: var(--s-5); }
@@ -495,7 +596,7 @@ footer.closing a { transition: none !important; }
         </div>
       </div>
       <div class="hero__media hero__media--cutout span-6 start-7">
-        <img src="assets/media/fred-lubbe-cutout.webp" alt="Portrait cutout of Frederick Lubbe wearing a knit quarter-zip, collared shirt, and tie" width="960" height="1232" fetchpriority="high">
+        <img src="assets/media/fred-lubbe-cutout.webp" alt="Shoulder-up portrait cutout of Frederick Lubbe wearing a knit quarter-zip, collared shirt, and tie" width="870" height="945" fetchpriority="high">
       </div>
     </div></div>
   </section>
@@ -550,9 +651,9 @@ footer.closing a { transition: none !important; }
 
           <div class="story-controls">
             <div class="story-steps">
-              <button class="story-play" type="button" id="story-play" aria-label="Pause walkthrough" aria-pressed="false">
-                <svg id="icon-pause" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1"/><rect x="8.5" y="2" width="3" height="10" rx="1"/></svg>
-                <svg id="icon-play" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true" hidden><path d="M3.5 2.2a.8.8 0 0 1 1.2-.68l7.2 4.3a.8.8 0 0 1 0 1.36l-7.2 4.3a.8.8 0 0 1-1.2-.68V2.2Z"/></svg>
+              <button class="story-play" type="button" id="story-play" aria-label="Pause walkthrough" aria-pressed="false" title="Pause">
+                <svg class="story-play__icon story-play__icon--pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1"/><rect x="8.5" y="2" width="3" height="10" rx="1"/></svg>
+                <svg class="story-play__icon story-play__icon--play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3.2 2.2a.8.8 0 0 1 1.22-.68l7.3 4.3a.8.8 0 0 1 0 1.36l-7.3 4.3a.8.8 0 0 1-1.22-.68V2.2Z"/></svg>
               </button>
               <button class="story-step-btn" type="button" data-step="0" aria-current="step">01 Input</button>
               <button class="story-step-btn" type="button" data-step="1">02 Pricing</button>
@@ -907,8 +1008,6 @@ footer.closing a { transition: none !important; }
   const segs = Array.from(panel.querySelectorAll('.story-seg'));
   const stepBtns = Array.from(panel.querySelectorAll('.story-step-btn'));
   const playBtn = document.getElementById('story-play');
-  const iconPause = document.getElementById('icon-pause');
-  const iconPlay = document.getElementById('icon-play');
   const captionEl = document.getElementById('story-caption');
   const titleEl = document.getElementById('stage-title');
   const descEl = document.getElementById('stage-desc');
@@ -922,14 +1021,24 @@ footer.closing a { transition: none !important; }
   let currentStep = 0;
   let playing = !prefersReduced;
   let timer = null;
+  let remainingMs = STEP_MS;
+  let stepStartedAt = 0;
 
   function clearTimer() {
     if (timer) { clearTimeout(timer); timer = null; }
   }
 
+  function scheduleNext(ms) {
+    clearTimer();
+    remainingMs = Math.max(80, ms);
+    stepStartedAt = performance.now();
+    timer = setTimeout(() => renderStep((currentStep + 1) % 3), remainingMs);
+  }
+
   function renderStep(idx) {
     const proj = PROJECTS[currentKey];
     currentStep = idx;
+    remainingMs = STEP_MS;
     slides.forEach((img, i) => img.classList.toggle('is-active', i === idx));
     stepBtns.forEach((btn, i) => {
       if (i === idx) btn.setAttribute('aria-current', 'step');
@@ -939,25 +1048,32 @@ footer.closing a { transition: none !important; }
       seg.classList.remove('is-active', 'is-done');
       if (i < idx) seg.classList.add('is-done');
     });
-    // Force reflow so the active progress bar animates cleanly from 0%
+    // Force reflow so the active progress bar animation restarts cleanly from 0%
     void segs[idx].offsetWidth;
     segs[idx].classList.add('is-active');
     captionEl.textContent = proj.steps[idx].caption;
 
     clearTimer();
-    if (playing) {
-      timer = setTimeout(() => renderStep((currentStep + 1) % 3), STEP_MS);
-    }
+    if (playing) scheduleNext(STEP_MS);
   }
 
-  function syncPlayState() {
+  function syncPlayState(pop = false) {
     panel.classList.toggle('is-paused', !playing);
+    playBtn.classList.toggle('is-paused', !playing);
     playBtn.setAttribute('aria-pressed', String(!playing));
     playBtn.setAttribute('aria-label', playing ? 'Pause walkthrough' : 'Play walkthrough');
-    iconPause.hidden = !playing;
-    iconPlay.hidden = playing;
-    if (playing) renderStep(currentStep);
-    else clearTimer();
+    playBtn.setAttribute('title', playing ? 'Pause' : 'Play');
+    if (pop) {
+      playBtn.classList.remove('is-pop');
+      void playBtn.offsetWidth;
+      playBtn.classList.add('is-pop');
+    }
+    if (playing) {
+      scheduleNext(remainingMs);
+    } else {
+      if (stepStartedAt) remainingMs = Math.max(80, remainingMs - (performance.now() - stepStartedAt));
+      clearTimer();
+    }
   }
 
   function selectProject(key) {
@@ -1016,20 +1132,27 @@ footer.closing a { transition: none !important; }
 
   playBtn.addEventListener('click', () => {
     playing = !playing;
-    syncPlayState();
+    syncPlayState(true);
   });
 
   // Pause auto-advance while off-screen
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
-      if (!entries[0].isIntersecting) clearTimer();
-      else if (playing && !timer) renderStep(currentStep);
+      if (!entries[0].isIntersecting) {
+        if (playing && stepStartedAt) remainingMs = Math.max(80, remainingMs - (performance.now() - stepStartedAt));
+        clearTimer();
+        panel.classList.add('is-paused');
+      } else if (playing) {
+        panel.classList.remove('is-paused');
+        if (!timer) scheduleNext(remainingMs);
+      }
     }, { threshold: 0.2 });
     io.observe(panel);
   }
 
   // Initialise cleanly
-  syncPlayState();
+  renderStep(0);
+  syncPlayState(false);
 })();
 </script>
 </body>
