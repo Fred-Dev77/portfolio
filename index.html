@@ -484,9 +484,6 @@ main > section.section--auto {
 }
 
 .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
-.proj-frame { display: block; position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(520px, var(--ly-fit)); background: var(--surface); border: 1px solid var(--line); }
-.proj-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; transition: transform 420ms cubic-bezier(.22,1,.36,1); }
-a.proj-frame:hover img { transform: scale(1.02); }
 .tool-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--s-4); margin-top: var(--s-5); list-style: none; padding: 0; }
 .tool-list li { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-body); font-weight: 500; color: var(--ink); min-width: 0; }
 .tool-list li img { flex: 0 0 auto; }
@@ -494,9 +491,215 @@ a.proj-frame:hover img { transform: scale(1.02); }
 .dg-panel .dg { width: 100%; height: 100%; }
 .rows--icons .rows__name { display: flex; align-items: flex-start; gap: var(--s-3); }
 .rows--icons .rows__icon { flex: 0 0 auto; margin-top: 3px; }
+.rows--icons .rows__name--center { align-items: center; }
+.rows--icons .rows__name--center .rows__icon { margin-top: 0; }
+
+/* Conversational fill-in-the-blank contact form (inspired by eugenetkv.com/contact) */
+.letter-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+.letter-prose {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0;
+}
+.letter-line {
+  display: block;
+}
+.letter-input-wrap {
+  display: inline-grid;
+  grid-template-columns: minmax(2ch, max-content);
+  align-items: baseline;
+  vertical-align: baseline;
+  position: relative;
+  max-width: 100%;
+}
+.letter-sizer {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  white-space: pre;
+  font: inherit;
+  font-style: italic;
+  box-sizing: border-box;
+  padding: 0 0.45em 1px 0.15em;
+  min-width: 5ch;
+  pointer-events: none;
+}
+.letter-input {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(20, 26, 36, 0.30);
+  border-radius: 0;
+  padding: 0 0.3em 1px 0.15em;
+  font: inherit;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+.letter-input::placeholder {
+  color: rgba(74, 85, 104, 0.55);
+  font-style: italic;
+}
+.letter-input:hover {
+  border-bottom-color: rgba(20, 26, 36, 0.65);
+}
+.letter-input:focus {
+  border-bottom-color: var(--accent);
+  background: rgba(15, 76, 129, 0.04);
+}
+.letter-input.is-invalid {
+  border-bottom-color: #b91c1c;
+}
+.letter-cycle {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--accent);
+  padding: 0 3px 1px;
+  margin: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  vertical-align: baseline;
+  text-align: left;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, transform 140ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.letter-cycle:hover {
+  background: rgba(15, 76, 129, 0.07);
+  border-bottom-color: #093256;
+  color: #093256;
+}
+.letter-cycle:active {
+  transform: scale(0.97);
+}
+.letter-cycle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.letter-cycle__val {
+  display: inline-block;
+  transition: opacity 150ms ease, transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.letter-cycle__val.is-flipping {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.letter-cycle__idx {
+  font-family: var(--font-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  vertical-align: super;
+  margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.letter-note-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.letter-note-toggle {
+  appearance: none;
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 1px dashed rgba(74, 85, 104, 0.45);
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.letter-note-toggle:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.letter-note {
+  width: 100%;
+  max-width: 58ch;
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 160ms ease;
+}
+.letter-note:focus {
+  border-color: var(--accent);
+}
+.letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+}
+.letter-hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+.letter-status {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  margin: 0;
+  min-height: 1.4em;
+}
+.letter-status.is-error {
+  color: #b91c1c;
+}
+.enquiry-links-head {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  margin: 6px 0 var(--s-2);
+  color: var(--ink);
+}
+.enquiry-links-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 var(--s-5);
+  line-height: 1.5;
+}
+
+/* Clean separated footer (no full-screen CTA banner) */
+footer.footer--plain {
+  position: relative;
+  height: auto !important;
+  min-height: 0 !important;
+  border-top: 1px solid var(--line);
+  padding: var(--s-7) 0 calc(var(--s-6) + var(--bar));
+}
+footer.footer--plain > .wrap {
+  height: auto;
+  display: block;
+}
 .footer__legal .socials { display: inline-flex; gap: var(--s-3); align-items: center; }
 .footer__legal .socials a { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: var(--ink); }
-footer.closing a { transition: none !important; }
+footer a { transition: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .story-slide, .story-panel, .story-play__icon, .btn, .proj-tab, .story-play, .story-step-btn {
@@ -539,7 +742,6 @@ footer.closing a { transition: none !important; }
   .cert-grid {
     grid-template-columns: 1fr;
   }
-  .proj-frame { height: 340px; margin-top: var(--s-5); }
   .dg-panel { height: 320px; margin-top: var(--s-5); }
 }
 
@@ -552,7 +754,7 @@ footer.closing a { transition: none !important; }
   .hero--split .hero__media.hero__media--cutout > img { max-height: 300px; }
   .story-controls { padding: 12px 14px; }
   .story-info { padding: 18px 16px 20px; }
-  .proj-frame { height: 280px; margin-top: var(--s-5); }
+  .letter-prose { font-size: 25px; line-height: 1.55; }
   .dg-panel { height: 260px; padding: var(--s-3); margin-top: var(--s-4); }
   .tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-3); margin-top: var(--s-4); }
   .tool-list li { font-size: var(--t-small); }
@@ -570,7 +772,7 @@ footer.closing a { transition: none !important; }
       <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
       <div class="nav__item"><a class="nav__link" href="#honours">Honours</a></div>
       <div class="nav__item"><a class="nav__link" href="#tools">Tools</a></div>
-      <div class="nav__item"><a class="nav__link" href="#background">Experience</a></div>
+      <div class="nav__item"><a class="nav__link" href="#enquiry">Contact</a></div>
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">Download CV</a>
@@ -587,7 +789,7 @@ footer.closing a { transition: none !important; }
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>WeThinkCode_ 2026 graduate · Pretoria</p>
+        <p class="hero__kicker">WeThinkCode_ 2026 graduate · Pretoria</p>
         <h1 id="hero-h">Data engineering and software in Pretoria</h1>
         <p class="hero__lead">Frederick Lubbe builds streaming data pipelines, relational and NoSQL databases, dbt models, and software in Python, SQL, Java, Rust, Go, and Kotlin.</p>
         <div class="btn-row">
@@ -769,102 +971,53 @@ footer.closing a { transition: none !important; }
     </div>
   </section>
 
-  <!-- EDUCATION & EXPERIENCE -->
-  <section class="section section--auto" id="background" aria-labelledby="background-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="background-h">Education and work history</h2>
-          <p>Graduated December 2026 with a Data Engineering specialisation after IT support and sales roles in Pretoria.</p>
-        </div>
-        <ul class="rows">
-          <li>
-            <span class="rows__name">WeThinkCode_ Software Engineering<small>QCTO-accredited curriculum, Data Engineering track (Bootcamp Mar 2025)</small></span>
-            <span class="rows__value">2025–2026</span>
-          </li>
-          <li>
-            <span class="rows__name">Car Salesman, Vic's Auto Sales<small>Client consultations, vehicle matching, and sales follow-up</small></span>
-            <span class="rows__value">Apr–Aug 2025</span>
-          </li>
-          <li>
-            <span class="rows__name">Waiter, FoodChain Kolonnade<small>Daily upselling goals, repeat bookings, and customer service</small></span>
-            <span class="rows__value">Jul 2024–Jan 2025</span>
-          </li>
-          <li>
-            <span class="rows__name">IT Help Desk, Skills Academy<small>Hardware, software, and network support with ticketing workflows</small></span>
-            <span class="rows__value">Jun–Jul 2023</span>
-          </li>
-        </ul>
-      </div>
-      <div class="span-6 start-7">
-        <a class="proj-frame" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener" aria-label="Open Frederick Lubbe CV PDF">
-          <img src="assets/media/cv-preview.jpg" alt="First page of Frederick Lubbe CV detailing technical stack and flagship data engineering projects" loading="lazy">
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- CONTACT / ENQUIRY -->
   <section class="section section--auto" id="enquiry" aria-labelledby="enquiry-h">
     <div class="wrap grid grid--top">
-      <div class="span-6">
+      <div class="span-7">
         <div class="section-head">
-          <h2 id="enquiry-h">Contact for data and software roles</h2>
-          <p>Available for junior Data Engineering, Data Science, Data Administration, and Software Engineering roles in Pretoria or remote.</p>
+          <h2 id="enquiry-h">Send a message</h2>
         </div>
-        <form class="form" action="mailto:fredlubbe1901@gmail.com" method="post" enctype="text/plain" data-endpoint="" data-sent="Your enquiry is ready to send. Replies within two working days." novalidate>
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-            <p class="field__error" id="f-name-err" hidden>Write your name so I know who is getting in touch.</p>
+        <form class="letter-form" id="letter-form" novalidate>
+          <p class="letter-prose">
+            <span class="letter-line">Hi Fred,</span>
+            <span class="letter-line">I’m <span class="letter-input-wrap"><span class="letter-sizer" aria-hidden="true">your name</span><input class="letter-input" id="lf-name" name="name" type="text" size="1" placeholder="your name" autocomplete="name" aria-label="Your name" required></span> from <span class="letter-input-wrap"><span class="letter-sizer" aria-hidden="true">company</span><input class="letter-input" id="lf-company" name="company" type="text" size="1" placeholder="company" autocomplete="organization" aria-label="Your company or team"></span>.</span>
+            <span class="letter-line">I’d like to talk about <button class="letter-cycle" type="button" id="lf-topic" aria-label="Topic: a data engineering role. Click to change."><span class="letter-cycle__val">a data engineering role</span></button><sup class="letter-cycle__idx" id="lf-topic-idx" aria-hidden="true">1/5</sup>,</span>
+            <span class="letter-line">ideally <button class="letter-cycle" type="button" id="lf-timing" aria-label="Timing: as soon as possible. Click to change."><span class="letter-cycle__val">as soon as possible</span></button><sup class="letter-cycle__idx" id="lf-timing-idx" aria-hidden="true">1/4</sup>.</span>
+            <span class="letter-line">You can reach me at <span class="letter-input-wrap"><span class="letter-sizer" aria-hidden="true">your email</span><input class="letter-input" id="lf-email" name="email" type="email" size="1" inputmode="email" placeholder="your email" autocomplete="email" aria-label="Your email address" required></span>.</span>
+          </p>
+
+          <div class="letter-note-wrap">
+            <button class="letter-note-toggle" type="button" id="lf-note-toggle" aria-expanded="false" aria-controls="lf-note">+ Add a short note</button>
+            <textarea class="letter-note" id="lf-note" name="note" rows="3" placeholder="Optional details on the role, location, or timeline…" hidden></textarea>
           </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-            <p class="field__error" id="f-email-err" hidden>Write an email address with an @ symbol.</p>
+
+          <div class="letter-actions">
+            <button class="btn btn--primary" type="submit">Send message<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+            <button class="btn btn--secondary" type="button" id="lf-copy">Copy message</button>
           </div>
-          <div class="field">
-            <label for="f-role">Role or team</label>
-            <input id="f-role" name="role" type="text" autocomplete="organization-title" required aria-describedby="f-role-err">
-            <p class="field__error" id="f-role-err" hidden>Write the role or team you are hiring for.</p>
-          </div>
-          <div class="field">
-            <label for="f-note">Details</label>
-            <textarea id="f-note" name="details" rows="3" required aria-describedby="f-note-err"></textarea>
-            <p class="field__error" id="f-note-err" hidden>Write a short note on the role, location, or timeline.</p>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn--primary" type="submit">Send an enquiry<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
-          </div>
-          <p class="form__status" role="status" data-form-status></p>
+
+          <p class="letter-hint">Fill the blanks and click any underlined blue phrase to change it.</p>
+          <p class="letter-status" id="lf-status" role="status" aria-live="polite"></p>
         </form>
       </div>
-      <div class="span-6 start-7">
-        <div class="section-head">
-          <h3 class="t-card" style="margin-bottom: 6px;">Links and details</h3>
-          <p class="muted">Full contact details and references are included inside the downloadable CV.</p>
-        </div>
+      <div class="span-4 start-9">
+        <h3 class="enquiry-links-head">Links and details</h3>
+        <p class="enquiry-links-sub">Download the CV for full work experience, contact details, and references.</p>
         <ul class="rows rows--icons">
-          <li><span class="rows__name"><svg class="ic ic-svg ic-20 rows__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Location<small>English, Sepedi, Afrikaans, Zulu</small></span></span><span class="rows__value">Pretoria, GP</span></li>
-          <li><span class="rows__name"><img class="ic ic-20 rows__icon" src="assets/icons/pdf2.svg" alt="" width="20" height="20"><span>Curriculum vitae<small>Two-page PDF with references</small></span></span><span class="rows__value"><a class="link" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">Download CV</a></span></li>
-          <li><span class="rows__name"><img class="ic ic-20 rows__icon" src="assets/icons/gitlab.svg" alt="" width="20" height="20"><span>GitLab repositories<small>Public projects and mirror</small></span></span><span class="rows__value"><a class="link" href="https://gitlab.com/Fred-Dev77" target="_blank" rel="noopener">View on GitLab</a></span></li>
-          <li><span class="rows__name"><img class="ic ic-20 ic-ink rows__icon" src="assets/icons/github.svg" alt="" width="20" height="20"><span>GitHub mirror<small>Synced open-source work</small></span></span><span class="rows__value"><a class="link" href="https://github.com/Fred-Dev77" target="_blank" rel="noopener">View on GitHub</a></span></li>
-          <li><span class="rows__name"><svg class="ic ic-svg ic-20 rows__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg><span>Zindi competition<small>Google Johannesburg 2nd place</small></span></span><span class="rows__value"><a class="link" href="https://zindi.world/competitions/google-johannesburg-local-ai-challenge-service-delivery-hotspots/discussions/33817" target="_blank" rel="noopener">View on Zindi</a></span></li>
+          <li><span class="rows__name rows__name--center"><svg class="ic ic-svg ic-20 rows__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Location</span></span><span class="rows__value">Pretoria, GP</span></li>
+          <li><span class="rows__name"><img class="ic ic-20 rows__icon" src="assets/icons/pdf2.svg" alt="" width="20" height="20"><span>Curriculum vitae<small>Work history &amp; references</small></span></span><span class="rows__value"><a class="link" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">Download CV</a></span></li>
+          <li><span class="rows__name"><img class="ic ic-20 rows__icon" src="assets/icons/gitlab.svg" alt="" width="20" height="20"><span>GitLab<small>Public projects</small></span></span><span class="rows__value"><a class="link" href="https://gitlab.com/Fred-Dev77" target="_blank" rel="noopener">View profile</a></span></li>
+          <li><span class="rows__name"><img class="ic ic-20 ic-ink rows__icon" src="assets/icons/github.svg" alt="" width="20" height="20"><span>GitHub<small>Synced mirror</small></span></span><span class="rows__value"><a class="link" href="https://github.com/Fred-Dev77" target="_blank" rel="noopener">View profile</a></span></li>
+          <li><span class="rows__name"><svg class="ic ic-svg ic-20 rows__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg><span>Zindi<small>Google challenge 2nd place</small></span></span><span class="rows__value"><a class="link" href="https://zindi.world/competitions/google-johannesburg-local-ai-challenge-service-delivery-hotspots/discussions/33817" target="_blank" rel="noopener">View result</a></span></li>
         </ul>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="footer footer--plain" id="contact">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Hire a junior data engineer</h2>
-        <p class="t-lead">Data engineering, data science, data administration, and software roles in Pretoria or remote.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#enquiry">Send an enquiry<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
@@ -882,7 +1035,6 @@ footer.closing a { transition: none !important; }
         <div class="span-2 footer__col">
           <h3>Credentials</h3>
           <ul>
-            <li><a href="#background">Experience</a></li>
             <li><a href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">Download CV</a></li>
             <li><a href="https://zindi.world/competitions/google-johannesburg-local-ai-challenge-service-delivery-hotspots/discussions/33817" target="_blank" rel="noopener">Zindi result</a></li>
           </ul>
@@ -897,7 +1049,7 @@ footer.closing a { transition: none !important; }
         <div class="span-2 footer__col">
           <h3>Contact</h3>
           <ul>
-            <li><a href="#enquiry">Enquiry form</a></li>
+            <li><a href="#enquiry">Send a message</a></li>
             <li>Pretoria, Gauteng</li>
           </ul>
         </div>
@@ -1153,6 +1305,154 @@ footer.closing a { transition: none !important; }
   // Initialise cleanly
   renderStep(0);
   syncPlayState(false);
+})();
+
+(() => {
+  const form = document.getElementById('letter-form');
+  if (!form) return;
+
+  const nameIn = document.getElementById('lf-name');
+  const compIn = document.getElementById('lf-company');
+  const emailIn = document.getElementById('lf-email');
+  const noteIn = document.getElementById('lf-note');
+  const noteToggle = document.getElementById('lf-note-toggle');
+  const copyBtn = document.getElementById('lf-copy');
+  const statusEl = document.getElementById('lf-status');
+
+  // Auto-size inline underlined inputs
+  function bindSizer(input) {
+    const sizer = input.previousElementSibling;
+    const sync = () => {
+      sizer.textContent = input.value || input.placeholder || '';
+    };
+    input.addEventListener('input', () => {
+      input.classList.remove('is-invalid');
+      sync();
+    });
+    sync();
+  }
+  [nameIn, compIn, emailIn].forEach(bindSizer);
+
+  // Cycling underlined options with crisp flip transition
+  const TOPICS = [
+    'a data engineering role',
+    'a data science role',
+    'a data administration role',
+    'a software engineering role',
+    'a project or collaboration'
+  ];
+  const TIMINGS = [
+    'as soon as possible',
+    'next month',
+    'for an upcoming intake',
+    'for a quick intro chat'
+  ];
+
+  function setupCycler(btnId, idxId, options, labelName) {
+    const btn = document.getElementById(btnId);
+    const valEl = btn.querySelector('.letter-cycle__val');
+    const idxEl = document.getElementById(idxId);
+    let idx = 0;
+
+    const step = (dir = 1) => {
+      idx = (idx + dir + options.length) % options.length;
+      valEl.classList.add('is-flipping');
+      setTimeout(() => {
+        valEl.textContent = options[idx];
+        idxEl.textContent = `${idx + 1}/${options.length}`;
+        btn.setAttribute('aria-label', `${labelName}: ${options[idx]}. Click to change.`);
+        valEl.classList.remove('is-flipping');
+      }, 110);
+    };
+
+    btn.addEventListener('click', () => step(1));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    });
+    return () => options[idx];
+  }
+
+  const getTopic = setupCycler('lf-topic', 'lf-topic-idx', TOPICS, 'Topic');
+  const getTiming = setupCycler('lf-timing', 'lf-timing-idx', TIMINGS, 'Timing');
+
+  noteToggle.addEventListener('click', () => {
+    const opening = noteIn.hidden;
+    noteIn.hidden = !opening;
+    noteToggle.setAttribute('aria-expanded', String(opening));
+    noteToggle.textContent = opening ? '− Hide note' : '+ Add a short note';
+    if (opening) noteIn.focus();
+  });
+
+  function setStatus(msg, isError = false) {
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('is-error', isError);
+  }
+
+  function buildMessage() {
+    const name = nameIn.value.trim();
+    const company = compIn.value.trim();
+    const email = emailIn.value.trim();
+    const topic = getTopic();
+    const timing = getTiming();
+    const note = noteIn.value.trim();
+
+    const intro = company ? `I'm ${name} from ${company}.` : `I'm ${name}.`;
+    const lines = [
+      'Hi Fred,',
+      '',
+      intro,
+      `I'd like to talk about ${topic}, ideally ${timing}.`,
+      `You can reach me at ${email}.`
+    ];
+    if (note) lines.push('', note);
+    const subject = company
+      ? `${name} (${company}) — ${topic}`
+      : `${name} — ${topic}`;
+    return { subject, body: lines.join('\n') };
+  }
+
+  function validate() {
+    const name = nameIn.value.trim();
+    const email = emailIn.value.trim();
+    if (!name) {
+      nameIn.classList.add('is-invalid');
+      nameIn.focus();
+      setStatus('Please write your name before sending.', true);
+      return false;
+    }
+    if (!email || !email.includes('@') || !email.includes('.')) {
+      emailIn.classList.add('is-invalid');
+      emailIn.focus();
+      setStatus('Please enter a valid email address.', true);
+      return false;
+    }
+    setStatus('');
+    return true;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    const { subject, body } = buildMessage();
+    const mailto = `mailto:fredlubbe1901@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+    setStatus('Opening your email app with the message ready. You can also click Copy message.');
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    if (!validate()) return;
+    const { body } = buildMessage();
+    try {
+      await navigator.clipboard.writeText(body);
+      const orig = copyBtn.textContent;
+      copyBtn.textContent = 'Copied!';
+      setStatus('Message copied to clipboard.');
+      setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+    } catch {
+      setStatus('Could not access clipboard — please use Send message instead.', true);
+    }
+  });
 })();
 </script>
 </body>
