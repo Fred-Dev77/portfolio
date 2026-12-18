@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fred Lubbe: data engineering and software in Pretoria</title>
+<meta name="description" content="WeThinkCode_ graduate and Google and Zindi 2nd place winner building streaming data pipelines, relational databases, dbt models, and software in Pretoria.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fred Lubbe: data engineering and software in Pretoria">
+<meta property="og:description" content="Streaming data pipelines, dbt analytics, and backend, desktop, and mobile software built in Python, SQL, Java, Rust, Go, and Kotlin.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f6f8">
+<link rel="canonical" href="https://fred-dev77.gitlab.io/portfolio/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&family=Jost:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<style>
+:root {
+  --p-bg: #f5f6f8; --p-surface: #e9edf2; --p-ink: #141a24; --p-muted: #4a5568;
+  --p-accent: #0f4c81; --p-accent-ink: #f5f6f8; --p-action: #0f4c81; --p-action-ink: #f5f6f8;
+  --p-inv-bg: #141a24; --p-inv-surface: #212730; --p-inv-ink: #f5f6f8; --p-inv-muted: #969aa0;
+  --p-inv-accent: #f5f6f8; --p-inv-accent-ink: #141a24; --p-inv-action: #f5f6f8; --p-inv-action-ink: #141a24;
+  --font-display: "EB Garamond", Georgia, serif;
+  --font-text: "Jost", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.012em;
+  --display-tracking-xl: -0.018em;
+  --ly-scale: 1.12;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
+.proj-frame { display: block; position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(520px, var(--ly-fit)); background: var(--surface); }
+.proj-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 420ms cubic-bezier(.22,1,.36,1); }
+.proj-frame--contain { background: #4e83c1; }
+.proj-frame--contain img { object-fit: contain; padding: var(--s-3); }
+.proj-frame--sm { height: 230px; margin-bottom: var(--s-4); background: #002488; }
+.proj-frame--sm img { object-fit: contain; }
+a.proj-frame:hover img { transform: scale(1.03); }
+.tool-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--s-4); margin-top: var(--s-5); list-style: none; padding: 0; }
+.tool-list li { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-body); font-weight: 500; color: var(--ink); min-width: 0; }
+.tool-list li img { flex: 0 0 auto; }
+.dg-panel { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-5); height: min(480px, var(--ly-fit)); display: flex; align-items: center; justify-content: center; }
+.dg-panel .dg { width: 100%; height: 100%; }
+.rows--icons .rows__name { display: flex; align-items: flex-start; gap: var(--s-3); }
+.rows--icons .rows__icon { flex: 0 0 auto; margin-top: 3px; }
+.footer__legal .socials { display: inline-flex; gap: var(--s-3); align-items: center; }
+.footer__legal .socials a { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: var(--ink); }
+footer.closing a { transition: none !important; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > [data-moment="pinned-chapters"][data-moment]:not(.is-live) { height: 100svh; min-height: 100svh; overflow: hidden; }
+  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__steps { gap: var(--s-4); }
+  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__step { padding: var(--s-4) 0 0; }
+  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual > img { max-height: 15svh; }
+  .proj-frame { height: 280px; margin-top: var(--s-5); }
+  .dg-panel { height: 300px; margin-top: var(--s-5); }
+}
+@media (max-width: 639px) {
+  .hero--split { height: 100svh; max-height: 100svh; padding-top: calc(var(--nav) + 16px); padding-bottom: 16px; overflow: hidden; }
+  .hero--split .hero__kicker { margin-bottom: 8px; }
+  .hero--split .hero__lead { margin-top: 12px; font-size: 16px; line-height: 1.45; }
+  .hero--split .btn-row { margin-top: 16px; gap: 8px; }
+  .hero--split .hero__media { margin-top: 16px; min-height: 180px; max-height: 250px; }
+  main > section#work[data-moment="pinned-chapters"]:not(.is-live) { height: auto !important; min-height: 200lvh !important; padding-top: calc(var(--nav) + 24px); padding-bottom: 48px; }
+  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual > img { aspect-ratio: 16 / 9; max-height: 24svh; }
+  #projects, #background, #enquiry { --hm: 2; }
+  footer.closing { min-height: 100svh; }
+  .proj-frame { height: 240px; margin-top: var(--s-5); }
+  .proj-frame--sm { height: 200px; margin-top: var(--s-4); margin-bottom: var(--s-4); }
+  .dg-panel { height: 240px; padding: var(--s-3); margin-top: var(--s-4); }
+  .tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-3); margin-top: var(--s-4); }
+  .tool-list li { font-size: var(--t-small); }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+</head>
+<body>
+<!-- type: service (site-kind: other)
+     deal: hero split, palette brand (#f5f6f8 / #141a24 / #0f4c81 — answers the cobalt WeThinkCode_ studio portrait and CV; oxblood-grey and blush-aubergine clashed with the portrait), type garamond (EB Garamond / Jost), nav nav-mega, close close-type (re-dealt from close-photo: no wide landscape photo fits the letterbox strip without cropping the portrait), footer footer-columns, rhythm space, buttons arrow, mark wordmark
+     moments: pinned-chapters (#work) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Fred Lubbe</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#work">Systems <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Data engineering</p>
+              <a href="#work">Data platforms<span>Redpanda, CDC, ScyllaDB, dbt</span></a>
+              <a href="#tools">Core tools<span>Python, SQL, Docker, Airflow</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Software</p>
+              <a href="#projects">GitLab repositories<span>Public code and releases</span></a>
+              <a href="#background">WeThinkCode_ and work<span>Education, honours, experience</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">
+              <div class="panel"><img class="frame__img" src="assets/media/cv-preview.jpg" alt="First page of Frederick Lubbe CV"></div>
+              <span class="t-card">Download CV</span>
+              <span class="t-small muted">Two-page PDF updated December 2026</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#tools">Tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects">Repositories</a></div>
+      <div class="nav__item"><a class="nav__link" href="#background">Experience</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn btn--primary" href="#enquiry">Send an enquiry<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>WeThinkCode_ 2026 graduate · Pretoria</p>
+        <h1 id="hero-h">Data engineering and software in Pretoria</h1>
+        <p class="hero__lead">Frederick Lubbe builds streaming data pipelines, relational and NoSQL databases, dbt models, and software in Python, SQL, Java, Rust, Go, and Kotlin.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#enquiry">Send an enquiry<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="assets/media/fred-lubbe.jpg" alt="Studio portrait of Frederick Lubbe in a knit quarter-zip and tie in front of a cobalt blue backdrop" style="--ly-pos: 50% 22%" fetchpriority="high">
+        <div class="ly-float">
+          <div class="ly-float__row"><span>Google and Zindi</span><span>June 2026</span></div>
+          <div class="ly-float__title">2nd place, Johannesburg Data Challenge</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="work" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="work-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="work-h">Data systems, AI tooling and software</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Streaming and batch data platforms</h3>
+            <p>Built an idempotent SFTP-to-Redpanda CDR ingestor with dead-letter routing, ScyllaDB storage, dbt prepared models, and a Flask usage API for the WeThinkCode_ capstone.</p>
+            <figure class="mo-pc__visual"><img src="assets/media/cv-projects.jpg" alt="Technical project record covering data engineering, hackathons, and work experience" width="1200" height="900"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Applied AI and Rust compiler tooling</h3>
+            <p>Trained a 22M–33M parameter PyTorch model exported to INT8 ONNX running in 20–50 ms on CPU, paired with a five-crate Rust harness and a Meta Llama RAG assistant.</p>
+            <figure class="mo-pc__visual"><img src="assets/media/google-zindi-cert.jpg" alt="Google and Zindi Certificate of Achievement awarding Fred Lubbe 2nd Place on 29 June 2026" width="1400" height="960"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Mobile, desktop and backend software</h3>
+            <p>Shipped a Kotlin Multiplatform banking app with hardware biometrics at AfriHack, Java 21 Javalin services with SQLite ORM, the EzERD Go desktop tool, and a 2D Java game.</p>
+            <figure class="mo-pc__visual"><img src="assets/media/afrihack-app.jpg" alt="Royal Square Financial Kotlin Multiplatform mobile interface built during AfriHack" width="1200" height="900"></figure>
+          </li>
+        </ol>
+        <div class="btn-row"><a class="btn btn--secondary" href="#projects">See GitLab repositories</a></div>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="tools" aria-labelledby="tools-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="tools-h">Data pipelines and core tools</h2>
+          <p>Dockerised services tested with pytest and JUnit 5 across PostgreSQL, ScyllaDB, Redpanda, Apache Airflow, and Apache Beam.</p>
+        </div>
+        <ul class="tool-list" aria-label="Core technologies">
+          <li><img class="ic ic-28" src="assets/icons/python.svg" alt="Python" width="28" height="28">Python</li>
+          <li><img class="ic ic-28" src="assets/icons/postgres.svg" alt="PostgreSQL" width="27" height="28">PostgreSQL</li>
+          <li><img class="ic ic-28 ic-land" src="assets/icons/docker.svg" alt="Docker" width="28" height="20">Docker</li>
+          <li><img class="ic ic-28 ic-ink" src="assets/icons/rust.svg" alt="Rust" width="28" height="28">Rust</li>
+          <li><img class="ic ic-28 ic-tall" src="assets/icons/java.svg" alt="Java" width="21" height="28">Java 21</li>
+          <li><img class="ic ic-28 ic-wide" src="assets/icons/go.svg" alt="Go" width="28" height="11">Go</li>
+          <li><img class="ic ic-28" src="assets/icons/kotlin.svg" alt="Kotlin" width="28" height="28">Kotlin</li>
+          <li><img class="ic ic-28" src="assets/icons/pytorch.svg" alt="PyTorch" width="23" height="28">PyTorch</li>
+          <li><img class="ic ic-28" src="assets/icons/grafana.svg" alt="Grafana" width="26" height="28">Grafana</li>
+          <li><img class="ic ic-28 ic-wide" src="assets/icons/sqlite.svg" alt="SQLite" width="28" height="13">SQLite</li>
+          <li><img class="ic ic-28" src="assets/icons/redis.svg" alt="Redis" width="28" height="24">Redis</li>
+          <li><img class="ic ic-28" src="assets/icons/gitlab.svg" alt="GitLab" width="28" height="27">GitLab CI</li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <div class="dg-panel">
+          <div class="dg" data-diagram>
+            <script type="application/json">
+            {
+              "layout": "bowtie",
+              "ground": "none",
+              "motion": { "pulse": "none" },
+              "alt": "Data flow from SFTP CDR batches, PostgreSQL Debezium CDC, and Forex ticks through Redpanda into ScyllaDB, dbt models, a Flask usage API, and Grafana.",
+              "sources": [
+                { "label": "SFTP CDR", "icon": "ui:file-spreadsheet", "sub": "CSV ingest" },
+                { "label": "PostgreSQL", "icon": "postgres", "sub": "Debezium CDC" },
+                { "label": "Forex ticks", "icon": "ui:activity", "sub": "Live rates" }
+              ],
+              "core": { "label": "Redpanda", "icon": "ui:layers" },
+              "targets": [
+                { "label": "ScyllaDB", "icon": "cassandra", "sub": "High-velocity store" },
+                { "label": "dbt models", "icon": "postgres", "sub": "Prepared layer" },
+                { "label": "Flask API", "icon": "python", "sub": "OpenAPI usage" },
+                { "label": "Grafana", "icon": "grafana", "sub": "Metrics" }
+              ]
+            }
+            </script>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="projects-h">Software repositories on GitLab</h2>
+          <p>Public code hosted on GitLab alongside team capstone and coursework builds.</p>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="rows__name">Telecom and Forex Data Platform<small>Redpanda, Debezium CDC, ScyllaDB, dbt, PostgreSQL, Flask</small></span>
+            <span class="rows__value">Dec 2026</span>
+          </li>
+          <li>
+            <span class="rows__name"><a class="link" href="https://gitlab.com/Fred-Dev77/EzERD" target="_blank" rel="noopener">EzERD</a><small>Go and Wails v2 desktop app exporting Mermaid ER diagrams</small></span>
+            <span class="rows__value">GitLab</span>
+          </li>
+          <li>
+            <span class="rows__name"><a class="link" href="https://gitlab.com/Fred-Dev77/bracelet-pricing" target="_blank" rel="noopener">Bracelet Pricing Calculator</a><small>Kotlin, Jetpack Compose, and offline Room SQLite costing app</small></span>
+            <span class="rows__value">GitLab</span>
+          </li>
+          <li>
+            <span class="rows__name"><a class="link" href="https://gitlab.com/Fred-Dev77/omarchy-liquid-glass" target="_blank" rel="noopener">Omarchy Liquid Glass</a><small>C++ and GLSL Hyprland shader patch and desktop appearance mode</small></span>
+            <span class="rows__value">GitLab</span>
+          </li>
+          <li>
+            <span class="rows__name"><a class="link" href="https://gitlab.com/Fred-Dev77/2D-Java-Game" target="_blank" rel="noopener">2D Java Game</a><small>Java and Maven tile-map adventure game with collision and audio</small></span>
+            <span class="rows__value">GitLab</span>
+          </li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <a class="proj-frame proj-frame--contain" href="https://zindi.world/competitions/google-johannesburg-local-ai-challenge-service-delivery-hotspots/discussions/33817" target="_blank" rel="noopener">
+          <img src="assets/media/wtc-genai-cert.jpg" alt="WeThinkCode_ GenAI Course for Software Engineers certificate awarded to Fred Bokang Lubbe on 13 March 2026" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="background" aria-labelledby="background-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="background-h">WeThinkCode_ degree and Pretoria work</h2>
+          <p>Graduated December 2026 with Data Engineering specialisation after IT support and sales roles in Pretoria.</p>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="rows__name">WeThinkCode_ Software Engineering<small>QCTO-accredited curriculum, Data Engineering track (Bootcamp Mar 2025)</small></span>
+            <span class="rows__value">2025–2026</span>
+          </li>
+          <li>
+            <span class="rows__name"><a class="link" href="https://zindi.world/competitions/google-johannesburg-local-ai-challenge-service-delivery-hotspots/discussions/33817" target="_blank" rel="noopener">Google Johannesburg Data Challenge</a><small>2nd place with Elvis Chenge (Service Delivery Hotspots)</small></span>
+            <span class="rows__value">Jun 2026</span>
+          </li>
+          <li>
+            <span class="rows__name">Car Salesman, Vic's Auto Sales<small>Client consultations, vehicle matching, and sales follow-up</small></span>
+            <span class="rows__value">Apr–Aug 2025</span>
+          </li>
+          <li>
+            <span class="rows__name">Waiter, FoodChain Kolonnade<small>Daily upselling goals, repeat bookings, and customer service</small></span>
+            <span class="rows__value">Jul 2024–Jan 2025</span>
+          </li>
+          <li>
+            <span class="rows__name">IT Help Desk, Skills Academy<small>Hardware, software, and network support with ticketing workflows</small></span>
+            <span class="rows__value">Jun–Jul 2023</span>
+          </li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <a class="proj-frame" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">
+          <img src="assets/media/cv-preview.jpg" alt="First page of Frederick Lubbe CV detailing technical stack and flagship data engineering projects" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="enquiry" aria-labelledby="enquiry-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="enquiry-h">Contact for data and software roles</h2>
+          <p>Available for junior Data Engineering, Data Science, Data Administration, and Software Engineering roles in Pretoria or remote.</p>
+        </div>
+        <form class="form" action="mailto:fredlubbe1901@gmail.com" method="post" enctype="text/plain" data-endpoint="" data-sent="Your enquiry is ready to send. Replies within two working days." novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Write your name so I know who is getting in touch.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Write an email address with an @ symbol.</p>
+          </div>
+          <div class="field">
+            <label for="f-role">Role or team</label>
+            <input id="f-role" name="role" type="text" autocomplete="organization-title" required aria-describedby="f-role-err">
+            <p class="field__error" id="f-role-err" hidden>Write the role or team you are hiring for.</p>
+          </div>
+          <div class="field">
+            <label for="f-note">Details</label>
+            <textarea id="f-note" name="details" rows="3" required aria-describedby="f-note-err"></textarea>
+            <p class="field__error" id="f-note-err" hidden>Write a short note on the role, location, or timeline.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Send an enquiry<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+          </div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+      <div class="span-6 start-7">
+        <div class="proj-frame proj-frame--sm">
+          <img src="assets/media/fred-lubbe-wide.jpg" alt="Portrait of Frederick Lubbe at WeThinkCode_ in Pretoria" style="object-position: 50% 24%" loading="lazy">
+        </div>
+        <ul class="rows rows--icons">
+          <li><span class="rows__name"><svg class="ic ic-svg ic-20 rows__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Location<small>English, Sepedi, Afrikaans, Zulu</small></span></span><span class="rows__value">Pretoria, GP</span></li>
+          <li><span class="rows__name"><img class="ic ic-20 rows__icon" src="assets/icons/pdf2.svg" alt="" width="20" height="20"><span>Curriculum vitae<small>Two-page PDF with references</small></span></span><span class="rows__value"><a class="link" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">Download CV</a></span></li>
+          <li><span class="rows__name"><img class="ic ic-20 rows__icon" src="assets/icons/gitlab.svg" alt="" width="20" height="20"><span>GitLab repositories<small>Public projects and mirror</small></span></span><span class="rows__value"><a class="link" href="https://gitlab.com/Fred-Dev77" target="_blank" rel="noopener">View on GitLab</a></span></li>
+          <li><span class="rows__name"><img class="ic ic-20 ic-ink rows__icon" src="assets/icons/github.svg" alt="" width="20" height="20"><span>GitHub mirror<small>Synced open-source work</small></span></span><span class="rows__value"><a class="link" href="https://github.com/Fred-Dev77" target="_blank" rel="noopener">View on GitHub</a></span></li>
+          <li><span class="rows__name"><svg class="ic ic-svg ic-20 rows__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg><span>Zindi competition<small>Google Johannesburg 2nd place</small></span></span><span class="rows__value"><a class="link" href="https://zindi.world/competitions/google-johannesburg-local-ai-challenge-service-delivery-hotspots/discussions/33817" target="_blank" rel="noopener">View on Zindi</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Hire a junior data engineer</h2>
+        <p class="t-lead">Data engineering, data science, data administration, and software roles in Pretoria or remote.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#enquiry">Send an enquiry<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">Fred Lubbe</a>
+          <p class="footer__lede">Data engineering and software development from Pretoria, Gauteng.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Portfolio</h3>
+          <ul>
+            <li><a href="#work">Systems</a></li>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#projects">Repositories</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Credentials</h3>
+          <ul>
+            <li><a href="#background">Experience</a></li>
+            <li><a href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">Download CV</a></li>
+            <li><a href="https://zindi.world/competitions/google-johannesburg-local-ai-challenge-service-delivery-hotspots/discussions/33817" target="_blank" rel="noopener">Zindi result</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Code</h3>
+          <ul>
+            <li><a href="https://gitlab.com/Fred-Dev77" target="_blank" rel="noopener">GitLab</a></li>
+            <li><a href="https://github.com/Fred-Dev77" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="#enquiry">Enquiry form</a></li>
+            <li>Pretoria, Gauteng</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Frederick Lubbe</span>
+        <div class="socials">
+          <a href="https://gitlab.com/Fred-Dev77" target="_blank" rel="noopener" aria-label="GitLab"><svg width="20" height="20" viewBox="0 0 256 247" fill="currentColor" aria-hidden="true"><path d="M251.8 97.6l-.3-1L216.7 5.8c-.7-1.8-2-3.3-3.6-4.3-1.6-1-3.5-1.5-5.5-1.5-2 0-3.8.8-5.3 2-1.5 1.1-2.6 2.8-3.1 4.7L175.7 78.7H80.6L57.1 6.7c-.5-1.8-1.6-3.4-3.1-4.7-1.5-1.2-3.3-2-5.3-2-2 0-3.8.3-5.4 1.5-1.6 1-3 2.5-3.6 4.3L4.8 96.7l-.3 1C-5.9 124.6 3 155 26 172.4l.3.2 53.1 39.8 26.3 19.9 15.9 12c3.8 3 9.2 3 13 0l15.9-12 26.3-19.9 53.4-39.9c23-17.4 31.7-47.8 21.4-74.8z"/></svg></a>
+          <a href="https://github.com/Fred-Dev77" target="_blank" rel="noopener" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 256 250" fill="currentColor" aria-hidden="true"><path d="M128 0C57.3 0 0 57.3 0 128c0 56.6 36.7 104.5 87.5 121.5 6.4 1.2 8.7-2.8 8.7-6.2 0-3.1-.1-13.1-.2-23.8-35.6 7.7-43.1-15.1-43.1-15.1-5.8-14.8-14.2-18.7-14.2-18.7-11.6-7.9.9-7.8.9-7.8 12.9.9 19.6 13.2 19.6 13.2 11.4 19.6 29.9 13.9 37.2 10.6 1.1-8.3 4.5-13.9 8.1-17.1-28.4-3.2-58.3-14.2-58.3-63.3 0-14 5-25.4 13.2-34.4-1.3-3.2-5.7-16.2 1.2-33.9 0 0 10.7-3.4 35.2 13.1 10.2-2.8 21.2-4.3 32-4.3 10.9 0 21.8 1.5 32.1 4.3 24.4-16.6 35.2-13.1 35.2-13.1 7 17.6 2.6 30.6 1.3 33.9 8.2 9 13.2 20.4 13.2 34.4 0 49.2-29.9 60-58.4 63.2 4.6 4 8.7 11.8 8.7 23.7 0 17.1-.1 30.9-.1 35.1 0 3.4 2.3 7.4 8.8 6.1C219.4 232.5 256 184.5 256 128 256 57.3 198.7 0 128 0z"/></svg></a>
+        </div>
+        <span class="credits">Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#enquiry">Send an enquiry<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>
