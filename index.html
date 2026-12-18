@@ -98,17 +98,30 @@ main, footer, header.nav {
   z-index: 1;
 }
 
-/* Monochrome translucent nav */
+/* Monochrome translucent nav (blur lives on ::before so position:fixed mobile sheet isn't clipped) */
 header.nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 60;
-  background: rgba(9, 9, 10, 0.72);
+  background: transparent;
+  border-bottom: 1px solid rgba(236, 234, 228, 0.08);
+}
+header.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(9, 9, 10, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(236, 234, 228, 0.08);
+  pointer-events: none;
+}
+header.nav.is-open::before {
+  background: #09090A;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .nav__logo {
   font-family: var(--font-display);
@@ -129,15 +142,45 @@ header.nav {
   color: #ECEAE4;
   border-color: rgba(236, 234, 228, 0.22);
   background: rgba(20, 20, 22, 0.7);
-  transition: border-color 160ms ease, color 160ms ease;
+  transition: border-color 160ms ease, color 160ms ease, transform 140ms ease;
 }
 .nav__toggle:hover {
   border-color: var(--blue);
   color: var(--blue);
 }
-.nav__links.is-open, .nav.is-open .nav__links {
-  background: #09090A;
-  color: #ECEAE4;
+.nav__toggle:active {
+  transform: scale(0.92);
+}
+@media (max-width: 1023px) {
+  .nav.is-open .nav__links {
+    background: #09090A;
+    color: #ECEAE4;
+    z-index: 60;
+    padding-top: var(--s-6);
+  }
+  .nav.is-open .nav__item {
+    border-bottom-color: rgba(236, 234, 228, 0.12);
+  }
+  .nav.is-open .nav__links .nav__link {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 38px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    height: 70px;
+    color: #ECEAE4;
+  }
+  .nav.is-open .nav__links .nav__link:hover {
+    color: var(--blue);
+  }
+  .nav.is-open .nav__actions {
+    background: #09090A;
+    border-top-color: rgba(236, 234, 228, 0.12);
+    z-index: 61;
+  }
+  body.nav-locked .actionbar {
+    display: none;
+  }
 }
 
 /* Tactile buttons with light blue hover accent */
