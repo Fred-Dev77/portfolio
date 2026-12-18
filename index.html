@@ -48,8 +48,10 @@
   --card: #121214;
   --ink: #ECEAE4;
   --muted: #8B8B90;
-  --accent: #FFFFFF;
+  --accent: #38BDF8;
   --accent-ink: #09090A;
+  --blue: #38BDF8;
+  --blue-soft: rgba(56, 189, 248, 0.14);
   --line: rgba(236, 234, 228, 0.14);
   --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
   --font-text: "Familjen Grotesk", system-ui, -apple-system, sans-serif;
@@ -118,18 +120,27 @@ header.nav {
 }
 .nav__link {
   color: #ECEAE4;
+  transition: color 160ms ease;
+}
+.nav__link:hover {
+  color: var(--blue);
 }
 .nav__toggle {
   color: #ECEAE4;
   border-color: rgba(236, 234, 228, 0.22);
   background: rgba(20, 20, 22, 0.7);
+  transition: border-color 160ms ease, color 160ms ease;
+}
+.nav__toggle:hover {
+  border-color: var(--blue);
+  color: var(--blue);
 }
 .nav__links.is-open, .nav.is-open .nav__links {
   background: #09090A;
   color: #ECEAE4;
 }
 
-/* Tactile monochrome buttons */
+/* Tactile buttons with light blue hover accent */
 .btn {
   transition: transform 160ms cubic-bezier(.34, 1.56, .64, 1), background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
@@ -145,18 +156,18 @@ header.nav {
   border: 1px solid #ECEAE4;
 }
 .btn--primary:hover {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
+  background: var(--blue);
+  border-color: var(--blue);
   color: #09090A;
-  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 26px rgba(56, 189, 248, 0.32);
 }
 .btn--secondary {
   color: #ECEAE4;
   border-color: rgba(236, 234, 228, 0.35);
 }
 .btn--secondary:hover {
-  color: #FFFFFF;
-  border-color: #FFFFFF;
+  color: var(--blue);
+  border-color: var(--blue);
 }
 
 /* Condensed uppercase display headings */
@@ -199,7 +210,7 @@ header.nav {
   position: absolute;
   right: clamp(2%, 5vw, 7%);
   bottom: 0;
-  z-index: 1;
+  z-index: 3;
   width: min(46vw, 600px);
   height: min(84svh, 760px);
   display: flex;
@@ -208,6 +219,13 @@ header.nav {
   pointer-events: none;
   --px: 55%;
   --py: 38%;
+}
+.hero-stage__portrait-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 64% 52% at 50% 34%, rgba(56, 189, 248, 0.10), rgba(255, 255, 255, 0.04) 40%, transparent 72%);
+  pointer-events: none;
 }
 .hero-stage__portrait {
   position: absolute;
@@ -219,11 +237,11 @@ header.nav {
   height: 100%;
   object-fit: contain;
   object-position: 50% 100%;
-  filter: brightness(0.68) contrast(1.08);
+  filter: brightness(0.86) contrast(1.04);
   transition: opacity 700ms ease;
 }
 .hero-stage__portrait--lit {
-  filter: brightness(1.34) contrast(1.14);
+  filter: brightness(1.30) contrast(1.10);
   -webkit-mask-image: radial-gradient(320px circle at var(--px) var(--py), #000 0%, rgba(0,0,0,0.45) 42%, transparent 76%);
   mask-image: radial-gradient(320px circle at var(--px) var(--py), #000 0%, rgba(0,0,0,0.45) 42%, transparent 76%);
 }
@@ -232,7 +250,7 @@ header.nav {
   position: absolute;
   inset: auto 0 0 0;
   height: 240px;
-  z-index: 3;
+  z-index: 4;
   pointer-events: none;
   background: linear-gradient(to top, #09090A 16%, rgba(9, 9, 10, 0.72) 55%, transparent 100%);
 }
@@ -249,7 +267,7 @@ header.nav {
   left: 0;
   right: 0;
   bottom: clamp(24px, 3.6vw, 44px);
-  z-index: 4;
+  z-index: 5;
 }
 .hero-stage__meta-grid {
   display: grid;
@@ -341,19 +359,20 @@ main > section.section--auto {
   gap: 3px;
 }
 .proj-tab:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(56, 189, 248, 0.06);
+  border-color: rgba(56, 189, 248, 0.40);
   transform: translateX(3px);
 }
 .proj-tab:active {
   transform: translateX(1px) scale(0.985);
 }
 .proj-tab:focus-visible {
-  outline: 2px solid #FFFFFF;
+  outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
 .proj-tab[aria-pressed="true"] {
   background: #141416;
-  border-color: rgba(236, 234, 228, 0.30);
+  border-color: rgba(56, 189, 248, 0.65);
 }
 .proj-tab__row {
   display: flex;
@@ -375,7 +394,7 @@ main > section.section--auto {
   text-transform: uppercase;
 }
 .proj-tab[aria-pressed="true"] .proj-tab__tag {
-  color: #FFFFFF;
+  color: var(--blue);
 }
 .proj-tab__meta {
   font-size: 13px;
@@ -436,7 +455,7 @@ main > section.section--auto {
   display: block;
   height: 100%;
   width: 0%;
-  background: #ffffff;
+  background: var(--blue);
   border-radius: 99px;
 }
 .story-panel[data-stage-theme="light"] .story-seg {
@@ -450,8 +469,8 @@ main > section.section--auto {
   to { width: 100%; }
 }
 @keyframes storyPop {
-  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.42); }
-  100% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.50); }
+  100% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
 }
 .story-seg.is-done .story-seg__fill {
   width: 100%;
@@ -498,24 +517,26 @@ main > section.section--auto {
   transition: transform 180ms cubic-bezier(.34, 1.56, .64, 1), border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 .story-play:hover {
-  border-color: #FFFFFF;
+  border-color: var(--blue);
+  color: var(--blue);
   transform: scale(1.07);
 }
 .story-play:active {
   transform: scale(0.88);
 }
 .story-play:focus-visible {
-  outline: 2px solid #FFFFFF;
+  outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
 .story-play.is-paused {
-  background: #ECEAE4;
-  border-color: #ECEAE4;
+  background: var(--blue);
+  border-color: var(--blue);
   color: #09090A;
 }
 .story-play.is-paused:hover {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
+  background: #7DD3FC;
+  border-color: #7DD3FC;
+  color: #09090A;
 }
 .story-play.is-pop {
   animation: storyPop 360ms ease-out;
@@ -546,17 +567,17 @@ main > section.section--auto {
   transition: transform 160ms cubic-bezier(.34, 1.56, .64, 1), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 .story-step-btn:hover {
-  color: #ECEAE4;
-  border-color: rgba(236, 234, 228, 0.45);
+  color: var(--blue);
+  border-color: var(--blue);
   transform: translateY(-1px);
 }
 .story-step-btn:active {
   transform: scale(0.94);
 }
 .story-step-btn[aria-current="step"] {
-  background: #ECEAE4;
+  background: var(--blue);
   color: #09090A;
-  border-color: #ECEAE4;
+  border-color: var(--blue);
 }
 .story-caption {
   font-size: 13px;
@@ -596,8 +617,7 @@ main > section.section--auto {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ECEAE4;
-  opacity: 0.85;
+  color: var(--blue);
   margin: 0;
 }
 .story-info__actions { display: flex; align-items: center; gap: var(--s-3); flex: 0 0 auto; }
@@ -680,10 +700,11 @@ main > section.section--auto {
 .rows .rows__name { color: #ECEAE4; }
 .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
 .rows .rows__value { color: #ECEAE4; }
-.rows .link { color: #ECEAE4; }
+.rows .link { color: #ECEAE4; transition: color 160ms ease; }
+.rows .link:hover { color: var(--blue); }
 .tool-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--s-4); margin-top: var(--s-5); list-style: none; padding: 0; }
 .tool-list li { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-body); font-weight: 500; color: #ECEAE4; min-width: 0; }
-.tool-list li img { flex: 0 0 auto; filter: grayscale(1) brightness(1.15); }
+.tool-list li img { flex: 0 0 auto; }
 .tool-list li img.ic-ink { filter: invert(1) brightness(0.95); }
 .dg-panel {
   background: #121214;
@@ -700,17 +721,14 @@ main > section.section--auto {
   height: 100%;
   --dg-ink: #ECEAE4;
   --dg-muted: #8B8B90;
-  --dg-accent: #FFFFFF;
+  --dg-accent: #38BDF8;
   --dg-accent-ink: #09090A;
   --dg-node: #1b1b1f;
   --dg-border: rgba(236, 234, 228, 0.16);
   --dg-line: rgba(236, 234, 228, 0.24);
 }
-.dg-panel .dg img,
-.dg-panel .dg .dg-ic { filter: grayscale(1) brightness(1.18); }
 .rows--icons .rows__name { display: flex; align-items: flex-start; gap: var(--s-3); }
 .rows--icons .rows__icon { flex: 0 0 auto; margin-top: 3px; }
-.rows--icons img.rows__icon { filter: grayscale(1) brightness(1.25); }
 .rows--icons img.rows__icon.ic-ink { filter: invert(1) brightness(0.95); }
 .rows--icons .rows__name--center { align-items: center; }
 .rows--icons .rows__name--center .rows__icon { margin-top: 0; }
@@ -763,25 +781,25 @@ main > section.section--auto {
 }
 .letter-input::placeholder { color: rgba(139, 139, 144, 0.72); }
 .letter-input:hover { border-bottom-color: rgba(236, 234, 228, 0.65); }
-.letter-input:focus { border-bottom-color: #FFFFFF; background: rgba(255, 255, 255, 0.05); }
+.letter-input:focus { border-bottom-color: var(--blue); background: rgba(56, 189, 248, 0.06); }
 .letter-input.is-invalid { border-bottom-color: #FFFFFF; background: rgba(255, 255, 255, 0.10); }
 .letter-cycle {
   appearance: none;
   background: transparent;
   border: none;
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-bottom: 1.5px solid rgba(56, 189, 248, 0.72);
   padding: 0 3px 1px;
   margin: 0;
   font: inherit;
-  color: #FFFFFF;
+  color: var(--blue);
   cursor: pointer;
   display: inline-flex;
   align-items: baseline;
   vertical-align: baseline;
   text-align: left;
-  transition: background-color 160ms ease, border-color 160ms ease, transform 140ms cubic-bezier(.34, 1.56, .64, 1);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms cubic-bezier(.34, 1.56, .64, 1);
 }
-.letter-cycle:hover { background: rgba(255, 255, 255, 0.08); border-bottom-color: #FFFFFF; }
+.letter-cycle:hover { background: rgba(56, 189, 248, 0.10); border-bottom-color: #7DD3FC; color: #7DD3FC; }
 .letter-cycle:active { transform: scale(0.97); }
 .letter-cycle:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; border-radius: 3px; }
 .letter-cycle__val {
@@ -815,7 +833,7 @@ main > section.section--auto {
   border-bottom: 1px dashed rgba(236, 234, 228, 0.35);
   transition: color 160ms ease, border-color 160ms ease;
 }
-.letter-note-toggle:hover { color: #FFFFFF; border-bottom-color: #FFFFFF; }
+.letter-note-toggle:hover { color: var(--blue); border-bottom-color: var(--blue); }
 .letter-note {
   width: 100%;
   max-width: 58ch;
@@ -831,7 +849,7 @@ main > section.section--auto {
   outline: none;
   transition: border-color 160ms ease;
 }
-.letter-note:focus { border-color: #FFFFFF; }
+.letter-note:focus { border-color: var(--blue); }
 .letter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
 .letter-hint { font-size: 13px; color: var(--muted); margin: 0; }
 .letter-status { font-size: 14px; font-weight: 500; color: #ECEAE4; margin: 0; min-height: 1.4em; }
@@ -859,7 +877,7 @@ footer.footer--plain {
 footer.footer--plain > .wrap { height: auto; display: block; }
 footer.footer--plain h3 { color: #ECEAE4; }
 footer.footer--plain a, footer.footer--plain li { color: var(--muted); }
-footer.footer--plain a:hover { color: #FFFFFF; }
+footer.footer--plain a:hover { color: var(--blue); }
 .footer__legal { border-color: var(--line); color: var(--muted); }
 .footer__legal .socials { display: inline-flex; gap: var(--s-3); align-items: center; }
 .footer__legal .socials a { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: #ECEAE4; }
@@ -989,7 +1007,7 @@ footer.footer--plain a:hover { color: #FFFFFF; }
     <div class="wrap">
       <div class="section-head">
         <h2 id="projects-h">Selected projects</h2>
-        <p>Select a project to preview an interactive walkthrough rendered in FigCraft, then open the repository on GitLab to read the source.</p>
+        <p>Select a project to inspect real screenshots captured directly from the running app, then open the repository on GitLab to read the source.</p>
       </div>
 
       <div class="stage-layout">
@@ -1020,16 +1038,16 @@ footer.footer--plain a:hover { color: #FFFFFF; }
           </button>
         </div>
 
-        <div class="story-panel" id="proj-stage" role="region" aria-label="Selected project walkthrough" aria-live="polite" data-stage-theme="light">
+        <div class="story-panel" id="proj-stage" role="region" aria-label="Selected project walkthrough" aria-live="polite" data-stage-theme="dark">
           <div class="story-viewport" id="story-viewport">
-            <div class="story-progress" aria-hidden="true">
+            <div class="story-progress" id="story-progress" aria-hidden="true">
               <span class="story-seg is-active"><span class="story-seg__fill"></span></span>
               <span class="story-seg"><span class="story-seg__fill"></span></span>
               <span class="story-seg"><span class="story-seg__fill"></span></span>
             </div>
-            <img class="story-slide is-active" id="slide-0" src="assets/media/stories/bracelet-1.webp" alt="Bracelet Pricing Calculator step 1: adding mixed beads and pack costs" width="1200" height="750">
-            <img class="story-slide" id="slide-1" src="assets/media/stories/bracelet-2.webp" alt="Bracelet Pricing Calculator step 2: adjusting markup slider and Rand rounding" width="1200" height="750" loading="lazy">
-            <img class="story-slide" id="slide-2" src="assets/media/stories/bracelet-3.webp" alt="Bracelet Pricing Calculator step 3: searching offline Room SQLite history" width="1200" height="750" loading="lazy">
+            <img class="story-slide is-active" id="slide-0" src="assets/media/stories/bracelet-1.webp" alt="Bracelet Pricing Calculator real screenshot: calculator screen with beads, charms, and length" width="1200" height="750">
+            <img class="story-slide" id="slide-1" src="assets/media/stories/bracelet-2.webp" alt="Bracelet Pricing Calculator real screenshot: stringing cord, packaging, and markup" width="1200" height="750" loading="lazy">
+            <img class="story-slide" id="slide-2" src="assets/media/stories/bracelet-3.webp" alt="Bracelet Pricing Calculator real screenshot: calculation history in Room SQLite" width="1200" height="750" loading="lazy">
           </div>
 
           <div class="story-controls">
@@ -1038,11 +1056,11 @@ footer.footer--plain a:hover { color: #FFFFFF; }
                 <svg class="story-play__icon story-play__icon--pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1"/><rect x="8.5" y="2" width="3" height="10" rx="1"/></svg>
                 <svg class="story-play__icon story-play__icon--play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3.2 2.2a.8.8 0 0 1 1.22-.68l7.3 4.3a.8.8 0 0 1 0 1.36l-7.3 4.3a.8.8 0 0 1-1.22-.68V2.2Z"/></svg>
               </button>
-              <button class="story-step-btn" type="button" data-step="0" aria-current="step">01 Input</button>
-              <button class="story-step-btn" type="button" data-step="1">02 Pricing</button>
+              <button class="story-step-btn" type="button" data-step="0" aria-current="step">01 Calculator</button>
+              <button class="story-step-btn" type="button" data-step="1">02 Markup</button>
               <button class="story-step-btn" type="button" data-step="2">03 History</button>
             </div>
-            <p class="story-caption" id="story-caption">Add mixed bead packs, diameters, cord, and packaging for live unit costing.</p>
+            <p class="story-caption" id="story-caption">Calculator screen with mixed beads, charms, and estimated wrist length.</p>
           </div>
 
           <div class="story-info">
@@ -1528,27 +1546,26 @@ footer.footer--plain a:hover { color: #FFFFFF; }
 (() => {
   const PROJECTS = {
     bracelet: {
-      theme: 'light',
+      theme: 'dark',
       title: 'Bracelet Pricing Calculator',
-      desc: 'Standalone Android app for handmade jewelry makers covering mixed-bead pack costing, wrist-size estimation, markup and Rand rounding, and an offline Room SQLite history log.',
+      desc: 'Standalone Android app for handmade jewelry makers featuring bead and charm costing, materials stock inventory, stringing cord and packaging, markup and Rand rounding, and an offline Room SQLite history log.',
       stack: 'Kotlin · Jetpack Compose · Material 3 · Room SQLite · Coroutines',
       repo: 'https://gitlab.com/Fred-Dev77/bracelet-pricing',
       steps: [
-        { label: '01 Input', src: 'assets/media/stories/bracelet-1.webp', alt: 'Bracelet Pricing Calculator step 1: mixed bead sets and pack costs', caption: 'Add mixed bead packs, diameters, cord, and packaging for live unit costing.' },
-        { label: '02 Pricing', src: 'assets/media/stories/bracelet-2.webp', alt: 'Bracelet Pricing Calculator step 2: markup slider and Rand rounding', caption: 'Dial in markup with quick chips and round to Exact, R1, R5, R10, or custom.' },
-        { label: '03 History', src: 'assets/media/stories/bracelet-3.webp', alt: 'Bracelet Pricing Calculator step 3: offline Room SQLite history', caption: 'Save recipes locally in Room SQLite, search history, or duplicate past designs.' }
+        { label: '01 Calculator', src: 'assets/media/stories/bracelet-1.webp', alt: 'Bracelet Pricing Calculator real screenshot: calculator screen', caption: 'Calculator screen with mixed beads, charms, and estimated wrist length.' },
+        { label: '02 Markup', src: 'assets/media/stories/bracelet-2.webp', alt: 'Bracelet Pricing Calculator real screenshot: cord, packaging, and markup', caption: 'Stringing cord, packaging extras, and Markup & Rand Rounding target.' },
+        { label: '03 History', src: 'assets/media/stories/bracelet-3.webp', alt: 'Bracelet Pricing Calculator real screenshot: calculation history', caption: 'Searchable, sortable Calculation History saved locally in Room SQLite.' }
       ]
     },
     ezerd: {
       theme: 'dark',
       title: 'EzERD',
-      desc: 'Native Linux desktop app built with Go and Wails v2 that turns Mermaid ER diagram syntax into clean, high-DPI PNG and SVG exports with custom backgrounds and pan/zoom.',
+      desc: 'Native Linux desktop app built with Go and Wails v2 that turns Mermaid ER diagram syntax into high-DPI PNG and SVG exports with custom backgrounds, themes, and pan/zoom.',
       stack: 'Go · Wails v2 · Mermaid.js · WebKit2GTK',
       repo: 'https://gitlab.com/Fred-Dev77/EzERD',
       steps: [
-        { label: '01 Syntax', src: 'assets/media/stories/ezerd-1.webp', alt: 'EzERD step 1: writing Mermaid ER diagram syntax', caption: 'Write Mermaid erDiagram definitions with instant syntax validation and templates.' },
-        { label: '02 Canvas', src: 'assets/media/stories/ezerd-2.webp', alt: 'EzERD step 2: panning, zooming, and choosing canvas background', caption: 'Pan, zoom, fit to screen, and switch between five background finishes.' },
-        { label: '03 Export', src: 'assets/media/stories/ezerd-3.webp', alt: 'EzERD step 3: exporting 4x PNG and SVG', caption: 'Quick-save 1x to 4x PNGs, copy to clipboard, or export crisp SVG files.' }
+        { label: '01 Full app', src: 'assets/media/stories/ezerd-1.webp', alt: 'EzERD real screenshot running on Linux with Mermaid editor and live ERD', caption: 'Live Mermaid code editor alongside the rendered ER diagram and one-click export toolbar.' },
+        { label: '02 ERD view', src: 'assets/media/stories/ezerd-2.webp', alt: 'EzERD real screenshot zoomed on the BRACELETS entity diagram', caption: 'Close-up of the rendered BRACELETS Room SQLite schema with relationships.' }
       ]
     },
     telecom: {
@@ -1559,9 +1576,9 @@ footer.footer--plain a:hover { color: #FFFFFF; }
       repo: null,
       note: 'Private capstone repository · code on request',
       steps: [
-        { label: '01 Ingest', src: 'assets/media/stories/telecom-1.webp', alt: 'Telecom platform step 1: streaming ingestion into 3-node Redpanda cluster', caption: 'Idempotent SFTP CDR and Debezium CDC ingest into a 3-node Redpanda cluster with DLQ routing.' },
-        { label: '02 dbt', src: 'assets/media/stories/telecom-2.webp', alt: 'Telecom platform step 2: dbt lineage DAG and schema tests', caption: 'dbt staging, gaps-and-islands tower sessions, OHLC forex bars, and schema tests.' },
-        { label: '03 API', src: 'assets/media/stories/telecom-3.webp', alt: 'Telecom platform step 3: Flask OpenAPI usage endpoint and Grafana panel', caption: 'Serve subscriber usage via Flask OpenAPI with Prometheus and Grafana health monitoring.' }
+        { label: '01 Ingest', src: 'assets/media/stories/telecom-1.webp', alt: 'Telecom platform architecture: streaming ingestion into Redpanda', caption: 'Architecture view: idempotent SFTP CDR and Debezium CDC into a 3-node Redpanda cluster.' },
+        { label: '02 dbt', src: 'assets/media/stories/telecom-2.webp', alt: 'Telecom platform architecture: dbt lineage DAG and schema tests', caption: 'Architecture view: dbt staging, gaps-and-islands tower sessions, and OHLC forex bars.' },
+        { label: '03 API', src: 'assets/media/stories/telecom-3.webp', alt: 'Telecom platform architecture: Flask OpenAPI and Grafana health', caption: 'Architecture view: Flask OpenAPI usage endpoint paired with Prometheus and Grafana.' }
       ]
     },
     omarchy: {
@@ -1571,9 +1588,8 @@ footer.footer--plain a:hover { color: #FFFFFF; }
       stack: 'C++ · GLSL · Hyprland · Quickshell · GTK3/GTK4 · Bash',
       repo: 'https://gitlab.com/Fred-Dev77/omarchy-liquid-glass',
       steps: [
-        { label: '01 Toggle', src: 'assets/media/stories/omarchy-1.webp', alt: 'Omarchy Liquid Glass step 1: Appearance menu toggle', caption: 'Switch on Liquid Glass Windows or Menu Bar straight from the Omarchy Appearance menu.' },
-        { label: '02 Windows', src: 'assets/media/stories/omarchy-2.webp', alt: 'Omarchy Liquid Glass step 2: refracted frosted bar and floating windows', caption: 'Patched HyprGlass shaders, directional rim catchlights, and traffic-light controls.' },
-        { label: '03 Dock', src: 'assets/media/stories/omarchy-3.webp', alt: 'Omarchy Liquid Glass step 3: floating dock and Quick Settings toggles', caption: 'Floating glass dock and Quickshell toggles synced to your active Omarchy theme accent.' }
+        { label: '01 Glass windows', src: 'assets/media/stories/omarchy-1.webp', alt: 'Real Omarchy Liquid Glass desktop screenshot with frosted terminal and Files windows', caption: 'Captured live on Hyprland: frosted glass terminal, Files with traffic lights, and top bar.' },
+        { label: '02 Desktop bar', src: 'assets/media/stories/omarchy-2.webp', alt: 'Real Omarchy Liquid Glass clean desktop with Liquid Glass menu bar', caption: 'Clean desktop workspace with the translucent Liquid Glass Quickshell bar active.' }
       ]
     },
     javagame: {
@@ -1583,22 +1599,21 @@ footer.footer--plain a:hover { color: #FFFFFF; }
       stack: 'Java · Maven · Swing / AWT',
       repo: 'https://gitlab.com/Fred-Dev77/2D-Java-Game',
       steps: [
-        { label: '01 Explore', src: 'assets/media/stories/javagame-1.webp', alt: '2D Java Game step 1: exploring tile-based world01 map', caption: 'Navigate the tile-based world01 map rendered inside a 60 FPS GamePanel loop.' },
-        { label: '02 Collect', src: 'assets/media/stories/javagame-2.webp', alt: '2D Java Game step 2: collision checking and collecting a key', caption: 'CollisionChecker triggers object pickups, audio cues, and HUD key counts.' },
-        { label: '03 Unlock', src: 'assets/media/stories/javagame-3.webp', alt: '2D Java Game step 3: unlocking the door to the chest', caption: 'Use collected keys to open locked doors and reach the treasure chest.' }
+        { label: '01 Gameplay', src: 'assets/media/stories/javagame-1.webp', alt: 'Real 2D Java Game screenshot showing pixel-art map, player sprite, key HUD, and timer', caption: 'Real pixel-art viewport running inside the custom Java GamePanel loop.' },
+        { label: '02 Window', src: 'assets/media/stories/javagame-2.webp', alt: 'Real 2D Java Game window floating on the Linux desktop', caption: 'The compiled Maven/Java game running live on the desktop.' }
       ]
     },
     afrihack: {
-      theme: 'light',
+      theme: 'dark',
       title: 'Royal Square Financial (AfriHack)',
       desc: 'Kotlin Multiplatform and Compose mobile build for Android and iOS created during AfriHack (Sep 2026), featuring hardware biometrics, SecureVault PIN, claims hub, and SOS evidence capture.',
       stack: 'Kotlin Multiplatform · Compose Multiplatform · BiometricPrompt · Android & iOS',
       repo: null,
       note: 'Team hackathon build · Sep 2026',
       steps: [
-        { label: '01 Vault', src: 'assets/media/stories/afrihack-1.webp', alt: 'Royal Square Financial step 1: biometric prompt and SecureVault PIN', caption: 'Unlock the policyholder portal with hardware BiometricPrompt or SecureVault PIN.' },
-        { label: '02 Claims', src: 'assets/media/stories/afrihack-2.webp', alt: 'Royal Square Financial step 2: policyholder dashboard and claims hub', caption: 'Check active cover, file claims, open documents, or launch SOS from one screen.' },
-        { label: '03 SOS', src: 'assets/media/stories/afrihack-3.webp', alt: 'Royal Square Financial step 3: SOS camera, audio, and GPS evidence capture', caption: 'Capture timestamped photos, a voice note, and GPS coordinates inside the SOS flow.' }
+        { label: '01 Portfolio', src: 'assets/media/stories/afrihack-1.webp', alt: 'Royal Square Financial real screenshot: Portfolio dashboard with active policies', caption: 'Portfolio dashboard with net worth summary, quick stats, active policies, and SOS.' },
+        { label: '02 Claims hub', src: 'assets/media/stories/afrihack-2.webp', alt: 'Royal Square Financial real screenshot: Claims and Emergency Hub with live GPS', caption: 'Claims & Emergency Hub with SAPS 48-hour reporting guidance and live GPS.' },
+        { label: '03 SOS modal', src: 'assets/media/stories/afrihack-3.webp', alt: 'Royal Square Financial real screenshot: Emergency SOS countdown modal', caption: 'Emergency SOS modal with countdown timer, location readout, and cancel confirmation.' }
       ]
     }
   };
@@ -1606,6 +1621,7 @@ footer.footer--plain a:hover { color: #FFFFFF; }
   const tablist = document.getElementById('proj-tablist');
   const tabs = Array.from(tablist.querySelectorAll('.proj-tab'));
   const panel = document.getElementById('proj-stage');
+  const progressBar = document.getElementById('story-progress');
   const slides = [0, 1, 2].map(i => document.getElementById('slide-' + i));
   const segs = Array.from(panel.querySelectorAll('.story-seg'));
   const stepBtns = Array.from(panel.querySelectorAll('.story-step-btn'));
@@ -1632,27 +1648,37 @@ footer.footer--plain a:hover { color: #FFFFFF; }
 
   function scheduleNext(ms) {
     clearTimer();
+    const count = PROJECTS[currentKey].steps.length;
     remainingMs = Math.max(80, ms);
     stepStartedAt = performance.now();
-    timer = setTimeout(() => renderStep((currentStep + 1) % 3), remainingMs);
+    timer = setTimeout(() => renderStep((currentStep + 1) % count), remainingMs);
   }
 
   function renderStep(idx) {
     const proj = PROJECTS[currentKey];
-    currentStep = idx;
+    const count = proj.steps.length;
+    currentStep = idx % count;
     remainingMs = STEP_MS;
-    slides.forEach((img, i) => img.classList.toggle('is-active', i === idx));
+    slides.forEach((img, i) => {
+      img.hidden = i >= count;
+      img.classList.toggle('is-active', i === currentStep);
+    });
     stepBtns.forEach((btn, i) => {
-      if (i === idx) btn.setAttribute('aria-current', 'step');
+      btn.hidden = i >= count;
+      if (i === currentStep) btn.setAttribute('aria-current', 'step');
       else btn.removeAttribute('aria-current');
     });
+    if (progressBar) progressBar.style.gridTemplateColumns = `repeat(${count}, 1fr)`;
     segs.forEach((seg, i) => {
+      seg.hidden = i >= count;
       seg.classList.remove('is-active', 'is-done');
-      if (i < idx) seg.classList.add('is-done');
+      if (i < currentStep) seg.classList.add('is-done');
     });
-    void segs[idx].offsetWidth;
-    segs[idx].classList.add('is-active');
-    captionEl.textContent = proj.steps[idx].caption;
+    if (segs[currentStep]) {
+      void segs[currentStep].offsetWidth;
+      segs[currentStep].classList.add('is-active');
+    }
+    captionEl.textContent = proj.steps[currentStep].caption;
     clearTimer();
     if (playing) scheduleNext(STEP_MS);
   }
@@ -1684,10 +1710,18 @@ footer.footer--plain a:hover { color: #FFFFFF; }
     panel.dataset.stageTheme = proj.theme || 'dark';
     panel.classList.add('is-swapping');
     setTimeout(() => {
-      proj.steps.forEach((st, i) => {
-        slides[i].src = st.src;
-        slides[i].alt = st.alt;
-        stepBtns[i].textContent = st.label;
+      slides.forEach((img, i) => {
+        const st = proj.steps[i];
+        if (st) {
+          img.src = st.src;
+          img.alt = st.alt;
+          img.hidden = false;
+          stepBtns[i].textContent = st.label;
+          stepBtns[i].hidden = false;
+        } else {
+          img.hidden = true;
+          stepBtns[i].hidden = true;
+        }
       });
       titleEl.textContent = proj.title;
       descEl.textContent = proj.desc;
