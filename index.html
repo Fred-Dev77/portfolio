@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fred Lubbe: data engineering and software in Pretoria</title>
-<meta name="description" content="WeThinkCode_ graduate and Google and Zindi 2nd place winner building streaming data pipelines, relational databases, dbt models, and software in Pretoria.">
+<meta name="description" content="WeThinkCode_ graduate building streaming data pipelines, relational databases, dbt models, and software in Pretoria.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fred Lubbe: data engineering and software in Pretoria">
 <meta property="og:description" content="Streaming data pipelines, dbt analytics, and backend, desktop, and mobile software built in Python, SQL, Java, Rust, Go, and Kotlin.">
@@ -38,14 +38,362 @@
   --display-tracking-xl: -0.018em;
   --ly-scale: 1.12;
 }
+
+/* Clean hero bust cutout — no backdrop box, no floating badge */
+.hero--split .hero__media.hero__media--cutout {
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px solid var(--line);
+}
+.hero--split .hero__media.hero__media--cutout > img {
+  position: static;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  max-height: min(680px, calc(100svh - var(--nav) - 72px));
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 18px 28px rgba(20, 26, 36, 0.10));
+}
+
+/* Natural content flow for rich showcase sections */
+main > section.section--auto {
+  height: auto !important;
+  min-height: 0 !important;
+  padding-top: clamp(72px, 9svh, 116px);
+  padding-bottom: clamp(72px, 9svh, 116px);
+}
+
+/* Interactive Single-Page Project Showcase */
+.stage-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 310px) minmax(0, 1fr);
+  gap: var(--s-6);
+  align-items: start;
+}
+.proj-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.proj-tab {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: var(--font-text);
+  transition: background-color 180ms ease, border-color 180ms ease;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.proj-tab:hover {
+  background: var(--surface);
+}
+.proj-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.proj-tab[aria-pressed="true"] {
+  background: #ffffff;
+  border-color: rgba(15, 76, 129, 0.35);
+  box-shadow: 0 6px 20px rgba(20, 26, 36, 0.06);
+}
+.proj-tab__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.proj-tab__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.proj-tab__tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.proj-tab[aria-pressed="true"] .proj-tab__tag {
+  color: var(--accent);
+}
+.proj-tab__meta {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.story-panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(20, 26, 36, 0.06);
+  transition: opacity 220ms ease;
+}
+.story-panel.is-swapping {
+  opacity: 0.45;
+}
+.story-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0f172a;
+  overflow: hidden;
+}
+.story-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.018);
+  transition: opacity 520ms cubic-bezier(.22, 1, .36, 1), transform 700ms cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+.story-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.story-progress {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  z-index: 3;
+  pointer-events: none;
+}
+.story-seg {
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+.story-seg__fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  border-radius: 99px;
+}
+.story-panel[data-stage-theme="light"] .story-seg {
+  background: rgba(20, 26, 36, 0.16);
+}
+.story-panel[data-stage-theme="light"] .story-seg__fill {
+  background: #141a24;
+}
+.story-seg.is-done .story-seg__fill {
+  width: 100%;
+}
+.story-seg.is-active .story-seg__fill {
+  width: 100%;
+  transition: width 3.8s linear;
+}
+.story-panel.is-paused .story-seg.is-active .story-seg__fill {
+  transition: none;
+  width: 55%;
+}
+
+.story-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--p-bg);
+}
+.story-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.story-play {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.story-play:hover {
+  border-color: var(--accent);
+}
+.story-step-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--muted);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.story-step-btn:hover {
+  color: var(--ink);
+  border-color: rgba(20, 26, 36, 0.3);
+}
+.story-step-btn[aria-current="step"] {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+.story-caption {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  flex: 1 1 220px;
+  text-align: right;
+}
+
+.story-info {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.story-info__text {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+.story-info__title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.story-info__desc {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 8px;
+  max-width: 62ch;
+}
+.story-info__stack {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+.story-info__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex: 0 0 auto;
+}
+.story-repo-note {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+/* Honours & Certificates — strictly separate from Projects */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6);
+  align-items: stretch;
+}
+.cert-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.cert-card__media {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+.cert-card__media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(20, 26, 36, 0.08);
+}
+.cert-card__body {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+.cert-card__kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+.cert-card__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink);
+}
+.cert-card__desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 auto;
+}
+.cert-card__foot {
+  padding-top: 12px;
+}
+
 .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
-.proj-frame { display: block; position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(520px, var(--ly-fit)); background: var(--surface); }
-.proj-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 420ms cubic-bezier(.22,1,.36,1); }
-.proj-frame--contain { background: #4e83c1; }
-.proj-frame--contain img { object-fit: contain; padding: var(--s-3); }
-.proj-frame--sm { height: 230px; margin-bottom: var(--s-4); background: #002488; }
-.proj-frame--sm img { object-fit: contain; }
-a.proj-frame:hover img { transform: scale(1.03); }
+.proj-frame { display: block; position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(520px, var(--ly-fit)); background: var(--surface); border: 1px solid var(--line); }
+.proj-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; transition: transform 420ms cubic-bezier(.22,1,.36,1); }
+a.proj-frame:hover img { transform: scale(1.02); }
 .tool-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--s-4); margin-top: var(--s-5); list-style: none; padding: 0; }
 .tool-list li { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-body); font-weight: 500; color: var(--ink); min-width: 0; }
 .tool-list li img { flex: 0 0 auto; }
@@ -56,71 +404,71 @@ a.proj-frame:hover img { transform: scale(1.03); }
 .footer__legal .socials { display: inline-flex; gap: var(--s-3); align-items: center; }
 .footer__legal .socials a { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: var(--ink); }
 footer.closing a { transition: none !important; }
-@media (min-width: 640px) and (max-width: 1023px) {
-  main > [data-moment="pinned-chapters"][data-moment]:not(.is-live) { height: 100svh; min-height: 100svh; overflow: hidden; }
-  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__steps { gap: var(--s-4); }
-  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__step { padding: var(--s-4) 0 0; }
-  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual > img { max-height: 15svh; }
-  .proj-frame { height: 280px; margin-top: var(--s-5); }
-  .dg-panel { height: 300px; margin-top: var(--s-5); }
+
+@media (prefers-reduced-motion: reduce) {
+  .story-slide, .story-panel, .story-seg.is-active .story-seg__fill {
+    transition: none !important;
+    transform: none !important;
+  }
 }
+
+@media (max-width: 1023px) {
+  .stage-layout {
+    grid-template-columns: 1fr;
+    gap: var(--s-4);
+  }
+  .proj-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .proj-tab {
+    flex: 0 0 auto;
+    min-width: 190px;
+    background: var(--surface);
+    border-color: var(--line);
+    padding: 12px 14px;
+  }
+  .story-caption {
+    text-align: left;
+    flex-basis: 100%;
+  }
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+  .proj-frame { height: 340px; margin-top: var(--s-5); }
+  .dg-panel { height: 320px; margin-top: var(--s-5); }
+}
+
 @media (max-width: 639px) {
-  .hero--split { height: 100svh; max-height: 100svh; padding-top: calc(var(--nav) + 16px); padding-bottom: 16px; overflow: hidden; }
+  .hero--split { height: auto; min-height: 100svh; max-height: none; padding-top: calc(var(--nav) + 20px); padding-bottom: 24px; overflow: visible; }
   .hero--split .hero__kicker { margin-bottom: 8px; }
   .hero--split .hero__lead { margin-top: 12px; font-size: 16px; line-height: 1.45; }
   .hero--split .btn-row { margin-top: 16px; gap: 8px; }
-  .hero--split .hero__media { margin-top: 16px; min-height: 180px; max-height: 250px; }
-  main > section#work[data-moment="pinned-chapters"]:not(.is-live) { height: auto !important; min-height: 200lvh !important; padding-top: calc(var(--nav) + 24px); padding-bottom: 48px; }
-  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual > img { aspect-ratio: 16 / 9; max-height: 24svh; }
-  #projects, #background, #enquiry { --hm: 2; }
-  footer.closing { min-height: 100svh; }
-  .proj-frame { height: 240px; margin-top: var(--s-5); }
-  .proj-frame--sm { height: 200px; margin-top: var(--s-4); margin-bottom: var(--s-4); }
-  .dg-panel { height: 240px; padding: var(--s-3); margin-top: var(--s-4); }
+  .hero--split .hero__media.hero__media--cutout { margin-top: 24px; min-height: 280px; max-height: 360px; }
+  .hero--split .hero__media.hero__media--cutout > img { max-height: 350px; }
+  .story-controls { padding: 12px 14px; }
+  .story-info { padding: 18px 16px 20px; }
+  .proj-frame { height: 280px; margin-top: var(--s-5); }
+  .dg-panel { height: 260px; padding: var(--s-3); margin-top: var(--s-4); }
   .tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-3); margin-top: var(--s-4); }
   .tool-list li { font-size: var(--t-small); }
+  main > section.section--auto { padding-top: 56px; padding-bottom: 56px; }
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 </head>
 <body>
-<!-- type: service (site-kind: other)
-     deal: hero split, palette brand (#f5f6f8 / #141a24 / #0f4c81 — answers the cobalt WeThinkCode_ studio portrait and CV; oxblood-grey and blush-aubergine clashed with the portrait), type garamond (EB Garamond / Jost), nav nav-mega, close close-type (re-dealt from close-photo: no wide landscape photo fits the letterbox strip without cropping the portrait), footer footer-columns, rhythm space, buttons arrow, mark wordmark
-     moments: pinned-chapters (#work) -->
-
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top">Fred Lubbe</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#work">Systems <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Data engineering</p>
-              <a href="#work">Data platforms<span>Redpanda, CDC, ScyllaDB, dbt</span></a>
-              <a href="#tools">Core tools<span>Python, SQL, Docker, Airflow</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Software</p>
-              <a href="#projects">GitLab repositories<span>Public code and releases</span></a>
-              <a href="#background">WeThinkCode_ and work<span>Education, honours, experience</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">
-              <div class="panel"><img class="frame__img" src="assets/media/cv-preview.jpg" alt="First page of Frederick Lubbe CV"></div>
-              <span class="t-card">Download CV</span>
-              <span class="t-small muted">Two-page PDF updated December 2026</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#honours">Honours</a></div>
       <div class="nav__item"><a class="nav__link" href="#tools">Tools</a></div>
-      <div class="nav__item"><a class="nav__link" href="#projects">Repositories</a></div>
       <div class="nav__item"><a class="nav__link" href="#background">Experience</a></div>
     </nav>
     <div class="nav__actions">
@@ -134,6 +482,7 @@ footer.closing a { transition: none !important; }
 </header>
 
 <main id="top">
+  <!-- HERO: Clean bust cutout, zero overlay badge -->
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
@@ -141,48 +490,134 @@ footer.closing a { transition: none !important; }
         <h1 id="hero-h">Data engineering and software in Pretoria</h1>
         <p class="hero__lead">Frederick Lubbe builds streaming data pipelines, relational and NoSQL databases, dbt models, and software in Python, SQL, Java, Rust, Go, and Kotlin.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="#enquiry">Send an enquiry<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--primary" href="#projects">Explore projects<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">Download CV</a>
         </div>
       </div>
-      <div class="hero__media span-6 start-7">
-        <img src="assets/media/fred-lubbe.jpg" alt="Studio portrait of Frederick Lubbe in a knit quarter-zip and tie in front of a cobalt blue backdrop" style="--ly-pos: 50% 22%" fetchpriority="high">
-        <div class="ly-float">
-          <div class="ly-float__row"><span>Google and Zindi</span><span>June 2026</span></div>
-          <div class="ly-float__title">2nd place, Johannesburg Data Challenge</div>
-        </div>
+      <div class="hero__media hero__media--cutout span-6 start-7">
+        <img src="assets/media/fred-lubbe-cutout.webp" alt="Portrait cutout of Frederick Lubbe wearing a knit quarter-zip, collared shirt, and tie" width="960" height="1232" fetchpriority="high">
       </div>
     </div></div>
   </section>
 
-  <section class="section" id="work" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="work-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        <h2 id="work-h">Data systems, AI tooling and software</h2>
-        <ol class="mo-pc__steps">
-          <li class="mo-pc__step">
-            <h3>Streaming and batch data platforms</h3>
-            <p>Built an idempotent SFTP-to-Redpanda CDR ingestor with dead-letter routing, ScyllaDB storage, dbt prepared models, and a Flask usage API for the WeThinkCode_ capstone.</p>
-            <figure class="mo-pc__visual"><img src="assets/media/cv-projects.jpg" alt="Technical project record covering data engineering, hackathons, and work experience" width="1200" height="900"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Applied AI and Rust compiler tooling</h3>
-            <p>Trained a 22M–33M parameter PyTorch model exported to INT8 ONNX running in 20–50 ms on CPU, paired with a five-crate Rust harness and a Meta Llama RAG assistant.</p>
-            <figure class="mo-pc__visual"><img src="assets/media/google-zindi-cert.jpg" alt="Google and Zindi Certificate of Achievement awarding Fred Lubbe 2nd Place on 29 June 2026" width="1400" height="960"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Mobile, desktop and backend software</h3>
-            <p>Shipped a Kotlin Multiplatform banking app with hardware biometrics at AfriHack, Java 21 Javalin services with SQLite ORM, the EzERD Go desktop tool, and a 2D Java game.</p>
-            <figure class="mo-pc__visual"><img src="assets/media/afrihack-app.jpg" alt="Royal Square Financial Kotlin Multiplatform mobile interface built during AfriHack" width="1200" height="900"></figure>
-          </li>
-        </ol>
-        <div class="btn-row"><a class="btn btn--secondary" href="#projects">See GitLab repositories</a></div>
+  <!-- PROJECTS: Interactive single-page story stage (FigCraft renders + repo link) -->
+  <section class="section section--auto" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-h">Selected projects</h2>
+        <p>Select a project to preview an interactive walkthrough rendered in FigCraft, then open the repository on GitLab to read the source.</p>
       </div>
-      <div class="mo-pc__visuals frame"></div>
+
+      <div class="stage-layout">
+        <div class="proj-tabs" role="group" aria-label="Choose a project" id="proj-tablist">
+          <button class="proj-tab" type="button" id="tab-bracelet" aria-pressed="true" data-project="bracelet">
+            <span class="proj-tab__row"><span class="proj-tab__title">Bracelet Pricing</span><span class="proj-tab__tag">GitLab</span></span>
+            <span class="proj-tab__meta">Android · Kotlin &amp; Room SQLite</span>
+          </button>
+          <button class="proj-tab" type="button" id="tab-ezerd" aria-pressed="false" data-project="ezerd">
+            <span class="proj-tab__row"><span class="proj-tab__title">EzERD</span><span class="proj-tab__tag">GitLab</span></span>
+            <span class="proj-tab__meta">Linux desktop · Go &amp; Wails v2</span>
+          </button>
+          <button class="proj-tab" type="button" id="tab-telecom" aria-pressed="false" data-project="telecom">
+            <span class="proj-tab__row"><span class="proj-tab__title">Telecom &amp; Forex Platform</span><span class="proj-tab__tag">Capstone</span></span>
+            <span class="proj-tab__meta">Data capstone · Redpanda &amp; dbt</span>
+          </button>
+          <button class="proj-tab" type="button" id="tab-omarchy" aria-pressed="false" data-project="omarchy">
+            <span class="proj-tab__row"><span class="proj-tab__title">Omarchy Liquid Glass</span><span class="proj-tab__tag">GitLab</span></span>
+            <span class="proj-tab__meta">Hyprland · C++ &amp; GLSL shaders</span>
+          </button>
+          <button class="proj-tab" type="button" id="tab-javagame" aria-pressed="false" data-project="javagame">
+            <span class="proj-tab__row"><span class="proj-tab__title">2D Java Game</span><span class="proj-tab__tag">GitLab</span></span>
+            <span class="proj-tab__meta">Java · Maven tile adventure</span>
+          </button>
+          <button class="proj-tab" type="button" id="tab-afrihack" aria-pressed="false" data-project="afrihack">
+            <span class="proj-tab__row"><span class="proj-tab__title">Royal Square Financial</span><span class="proj-tab__tag">Hackathon</span></span>
+            <span class="proj-tab__meta">AfriHack · Kotlin Multiplatform</span>
+          </button>
+        </div>
+
+        <div class="story-panel" id="proj-stage" role="region" aria-label="Selected project walkthrough" aria-live="polite" data-stage-theme="light">
+          <div class="story-viewport" id="story-viewport">
+            <div class="story-progress" aria-hidden="true">
+              <span class="story-seg is-active"><span class="story-seg__fill"></span></span>
+              <span class="story-seg"><span class="story-seg__fill"></span></span>
+              <span class="story-seg"><span class="story-seg__fill"></span></span>
+            </div>
+            <img class="story-slide is-active" id="slide-0" src="assets/media/stories/bracelet-1.webp" alt="Bracelet Pricing Calculator step 1: adding mixed beads and pack costs" width="1200" height="750">
+            <img class="story-slide" id="slide-1" src="assets/media/stories/bracelet-2.webp" alt="Bracelet Pricing Calculator step 2: adjusting markup slider and Rand rounding" width="1200" height="750" loading="lazy">
+            <img class="story-slide" id="slide-2" src="assets/media/stories/bracelet-3.webp" alt="Bracelet Pricing Calculator step 3: searching offline Room SQLite history" width="1200" height="750" loading="lazy">
+          </div>
+
+          <div class="story-controls">
+            <div class="story-steps">
+              <button class="story-play" type="button" id="story-play" aria-label="Pause walkthrough" aria-pressed="false">
+                <svg id="icon-pause" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1"/><rect x="8.5" y="2" width="3" height="10" rx="1"/></svg>
+                <svg id="icon-play" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true" hidden><path d="M3.5 2.2a.8.8 0 0 1 1.2-.68l7.2 4.3a.8.8 0 0 1 0 1.36l-7.2 4.3a.8.8 0 0 1-1.2-.68V2.2Z"/></svg>
+              </button>
+              <button class="story-step-btn" type="button" data-step="0" aria-current="step">01 Input</button>
+              <button class="story-step-btn" type="button" data-step="1">02 Pricing</button>
+              <button class="story-step-btn" type="button" data-step="2">03 History</button>
+            </div>
+            <p class="story-caption" id="story-caption">Add mixed bead packs, diameters, cord, and packaging for live unit costing.</p>
+          </div>
+
+          <div class="story-info">
+            <div class="story-info__text">
+              <h3 class="story-info__title" id="stage-title">Bracelet Pricing Calculator</h3>
+              <p class="story-info__desc" id="stage-desc">Standalone Android app for handmade jewelry makers covering mixed-bead pack costing, wrist-size estimation, markup and Rand rounding, and an offline Room SQLite history log.</p>
+              <p class="story-info__stack" id="stage-stack">Kotlin · Jetpack Compose · Material 3 · Room SQLite · Coroutines</p>
+            </div>
+            <div class="story-info__actions" id="stage-actions">
+              <a class="btn btn--primary" id="stage-repo" href="https://gitlab.com/Fred-Dev77/bracelet-pricing" target="_blank" rel="noopener">View repository<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+              <span class="story-repo-note" id="stage-note" hidden></span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="tools" aria-labelledby="tools-h">
+  <!-- HONOURS & CERTIFICATES: Strictly separate from Projects -->
+  <section class="section section--auto" id="honours" aria-labelledby="honours-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="honours-h">Honours and certificates</h2>
+        <p>Competition awards and verified training records, kept separate from the software projects above.</p>
+      </div>
+      <div class="cert-grid">
+        <article class="cert-card">
+          <div class="cert-card__media">
+            <img src="assets/media/google-zindi-cert.jpg" alt="Google Johannesburg Data Challenge certificate awarding Fred Lubbe 2nd Place on 29 June 2026" loading="lazy">
+          </div>
+          <div class="cert-card__body">
+            <p class="cert-card__kicker">2nd Place · 29 June 2026</p>
+            <h3 class="cert-card__title">Google Johannesburg Data Challenge</h3>
+            <p class="cert-card__desc">Placed second on Zindi with teammate Elvis Chenge in the Service Delivery Hotspots local AI challenge.</p>
+            <div class="cert-card__foot">
+              <a class="btn btn--secondary" href="https://zindi.world/competitions/google-johannesburg-local-ai-challenge-service-delivery-hotspots/discussions/33817" target="_blank" rel="noopener">View on Zindi<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-card__media" style="background: #4e83c1;">
+            <img src="assets/media/wtc-genai-cert.jpg" alt="WeThinkCode_ GenAI Course for Software Engineers certificate awarded to Fred Bokang Lubbe on 13 March 2026" loading="lazy">
+          </div>
+          <div class="cert-card__body">
+            <p class="cert-card__kicker">Certificate · 13 March 2026</p>
+            <h3 class="cert-card__title">GenAI Course for Software Engineers</h3>
+            <p class="cert-card__desc">Completed the WeThinkCode_ applied generative AI programme covering LLM workflows and engineering integration.</p>
+            <div class="cert-card__foot">
+              <span class="t-small muted">Issued by WeThinkCode_</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS & ARCHITECTURE -->
+  <section class="section section--auto" id="tools" aria-labelledby="tools-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
@@ -233,59 +668,18 @@ footer.closing a { transition: none !important; }
     </div>
   </section>
 
-  <section class="section" id="projects" aria-labelledby="projects-h">
+  <!-- EDUCATION & EXPERIENCE -->
+  <section class="section section--auto" id="background" aria-labelledby="background-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
-          <h2 id="projects-h">Software repositories on GitLab</h2>
-          <p>Public code hosted on GitLab alongside team capstone and coursework builds.</p>
-        </div>
-        <ul class="rows">
-          <li>
-            <span class="rows__name">Telecom and Forex Data Platform<small>Redpanda, Debezium CDC, ScyllaDB, dbt, PostgreSQL, Flask</small></span>
-            <span class="rows__value">Dec 2026</span>
-          </li>
-          <li>
-            <span class="rows__name"><a class="link" href="https://gitlab.com/Fred-Dev77/EzERD" target="_blank" rel="noopener">EzERD</a><small>Go and Wails v2 desktop app exporting Mermaid ER diagrams</small></span>
-            <span class="rows__value">GitLab</span>
-          </li>
-          <li>
-            <span class="rows__name"><a class="link" href="https://gitlab.com/Fred-Dev77/bracelet-pricing" target="_blank" rel="noopener">Bracelet Pricing Calculator</a><small>Kotlin, Jetpack Compose, and offline Room SQLite costing app</small></span>
-            <span class="rows__value">GitLab</span>
-          </li>
-          <li>
-            <span class="rows__name"><a class="link" href="https://gitlab.com/Fred-Dev77/omarchy-liquid-glass" target="_blank" rel="noopener">Omarchy Liquid Glass</a><small>C++ and GLSL Hyprland shader patch and desktop appearance mode</small></span>
-            <span class="rows__value">GitLab</span>
-          </li>
-          <li>
-            <span class="rows__name"><a class="link" href="https://gitlab.com/Fred-Dev77/2D-Java-Game" target="_blank" rel="noopener">2D Java Game</a><small>Java and Maven tile-map adventure game with collision and audio</small></span>
-            <span class="rows__value">GitLab</span>
-          </li>
-        </ul>
-      </div>
-      <div class="span-6 start-7">
-        <a class="proj-frame proj-frame--contain" href="https://zindi.world/competitions/google-johannesburg-local-ai-challenge-service-delivery-hotspots/discussions/33817" target="_blank" rel="noopener">
-          <img src="assets/media/wtc-genai-cert.jpg" alt="WeThinkCode_ GenAI Course for Software Engineers certificate awarded to Fred Bokang Lubbe on 13 March 2026" loading="lazy">
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="background" aria-labelledby="background-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="background-h">WeThinkCode_ degree and Pretoria work</h2>
-          <p>Graduated December 2026 with Data Engineering specialisation after IT support and sales roles in Pretoria.</p>
+          <h2 id="background-h">Education and work history</h2>
+          <p>Graduated December 2026 with a Data Engineering specialisation after IT support and sales roles in Pretoria.</p>
         </div>
         <ul class="rows">
           <li>
             <span class="rows__name">WeThinkCode_ Software Engineering<small>QCTO-accredited curriculum, Data Engineering track (Bootcamp Mar 2025)</small></span>
             <span class="rows__value">2025–2026</span>
-          </li>
-          <li>
-            <span class="rows__name"><a class="link" href="https://zindi.world/competitions/google-johannesburg-local-ai-challenge-service-delivery-hotspots/discussions/33817" target="_blank" rel="noopener">Google Johannesburg Data Challenge</a><small>2nd place with Elvis Chenge (Service Delivery Hotspots)</small></span>
-            <span class="rows__value">Jun 2026</span>
           </li>
           <li>
             <span class="rows__name">Car Salesman, Vic's Auto Sales<small>Client consultations, vehicle matching, and sales follow-up</small></span>
@@ -302,14 +696,15 @@ footer.closing a { transition: none !important; }
         </ul>
       </div>
       <div class="span-6 start-7">
-        <a class="proj-frame" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener">
+        <a class="proj-frame" href="cv/Frederick_Lubbe_CV.pdf" target="_blank" rel="noopener" aria-label="Open Frederick Lubbe CV PDF">
           <img src="assets/media/cv-preview.jpg" alt="First page of Frederick Lubbe CV detailing technical stack and flagship data engineering projects" loading="lazy">
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="enquiry" aria-labelledby="enquiry-h">
+  <!-- CONTACT / ENQUIRY -->
+  <section class="section section--auto" id="enquiry" aria-labelledby="enquiry-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
@@ -344,8 +739,9 @@ footer.closing a { transition: none !important; }
         </form>
       </div>
       <div class="span-6 start-7">
-        <div class="proj-frame proj-frame--sm">
-          <img src="assets/media/fred-lubbe-wide.jpg" alt="Portrait of Frederick Lubbe at WeThinkCode_ in Pretoria" style="object-position: 50% 24%" loading="lazy">
+        <div class="section-head">
+          <h3 class="t-card" style="margin-bottom: 6px;">Links and details</h3>
+          <p class="muted">Full contact details and references are included inside the downloadable CV.</p>
         </div>
         <ul class="rows rows--icons">
           <li><span class="rows__name"><svg class="ic ic-svg ic-20 rows__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Location<small>English, Sepedi, Afrikaans, Zulu</small></span></span><span class="rows__value">Pretoria, GP</span></li>
@@ -377,9 +773,9 @@ footer.closing a { transition: none !important; }
         <div class="span-2 footer__col">
           <h3>Portfolio</h3>
           <ul>
-            <li><a href="#work">Systems</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#honours">Honours</a></li>
             <li><a href="#tools">Tools</a></li>
-            <li><a href="#projects">Repositories</a></li>
           </ul>
         </div>
         <div class="span-2 footer__col">
@@ -425,5 +821,216 @@ footer.closing a { transition: none !important; }
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
+<script>
+(() => {
+  const PROJECTS = {
+    bracelet: {
+      theme: 'light',
+      title: 'Bracelet Pricing Calculator',
+      desc: 'Standalone Android app for handmade jewelry makers covering mixed-bead pack costing, wrist-size estimation, markup and Rand rounding, and an offline Room SQLite history log.',
+      stack: 'Kotlin · Jetpack Compose · Material 3 · Room SQLite · Coroutines',
+      repo: 'https://gitlab.com/Fred-Dev77/bracelet-pricing',
+      steps: [
+        { label: '01 Input', src: 'assets/media/stories/bracelet-1.webp', alt: 'Bracelet Pricing Calculator step 1: mixed bead sets and pack costs', caption: 'Add mixed bead packs, diameters, cord, and packaging for live unit costing.' },
+        { label: '02 Pricing', src: 'assets/media/stories/bracelet-2.webp', alt: 'Bracelet Pricing Calculator step 2: markup slider and Rand rounding', caption: 'Dial in markup with quick chips and round to Exact, R1, R5, R10, or custom.' },
+        { label: '03 History', src: 'assets/media/stories/bracelet-3.webp', alt: 'Bracelet Pricing Calculator step 3: offline Room SQLite history', caption: 'Save recipes locally in Room SQLite, search history, or duplicate past designs.' }
+      ]
+    },
+    ezerd: {
+      theme: 'dark',
+      title: 'EzERD',
+      desc: 'Native Linux desktop app built with Go and Wails v2 that turns Mermaid ER diagram syntax into clean, high-DPI PNG and SVG exports with custom backgrounds and pan/zoom.',
+      stack: 'Go · Wails v2 · Mermaid.js · WebKit2GTK',
+      repo: 'https://gitlab.com/Fred-Dev77/EzERD',
+      steps: [
+        { label: '01 Syntax', src: 'assets/media/stories/ezerd-1.webp', alt: 'EzERD step 1: writing Mermaid ER diagram syntax', caption: 'Write Mermaid erDiagram definitions with instant syntax validation and templates.' },
+        { label: '02 Canvas', src: 'assets/media/stories/ezerd-2.webp', alt: 'EzERD step 2: panning, zooming, and choosing canvas background', caption: 'Pan, zoom, fit to screen, and switch between five background finishes.' },
+        { label: '03 Export', src: 'assets/media/stories/ezerd-3.webp', alt: 'EzERD step 3: exporting 4x PNG and SVG', caption: 'Quick-save 1x to 4x PNGs, copy to clipboard, or export crisp SVG files.' }
+      ]
+    },
+    telecom: {
+      theme: 'dark',
+      title: 'Telecom and Forex Data Platform',
+      desc: 'WeThinkCode_ Data Engineering capstone (Dec 2026) ingesting SFTP CDR batches, PostgreSQL Debezium CDC, and forex ticks through Redpanda into ScyllaDB, dbt models, and a Flask OpenAPI service.',
+      stack: 'Redpanda · Debezium · ScyllaDB · dbt · PostgreSQL · Flask · Grafana · Docker',
+      repo: null,
+      note: 'Private capstone repository · code on request',
+      steps: [
+        { label: '01 Ingest', src: 'assets/media/stories/telecom-1.webp', alt: 'Telecom platform step 1: streaming ingestion into 3-node Redpanda cluster', caption: 'Idempotent SFTP CDR and Debezium CDC ingest into a 3-node Redpanda cluster with DLQ routing.' },
+        { label: '02 dbt', src: 'assets/media/stories/telecom-2.webp', alt: 'Telecom platform step 2: dbt lineage DAG and schema tests', caption: 'dbt staging, gaps-and-islands tower sessions, OHLC forex bars, and schema tests.' },
+        { label: '03 API', src: 'assets/media/stories/telecom-3.webp', alt: 'Telecom platform step 3: Flask OpenAPI usage endpoint and Grafana panel', caption: 'Serve subscriber usage via Flask OpenAPI with Prometheus and Grafana health monitoring.' }
+      ]
+    },
+    omarchy: {
+      theme: 'dark',
+      title: 'Omarchy Liquid Glass',
+      desc: 'Apple-inspired Liquid Glass appearance mode for Omarchy (Hyprland, Quickshell, GTK3/GTK4) using patched HyprGlass C++/GLSL shaders, independent bar and window toggles, and zero-trace rollback.',
+      stack: 'C++ · GLSL · Hyprland · Quickshell · GTK3/GTK4 · Bash',
+      repo: 'https://gitlab.com/Fred-Dev77/omarchy-liquid-glass',
+      steps: [
+        { label: '01 Toggle', src: 'assets/media/stories/omarchy-1.webp', alt: 'Omarchy Liquid Glass step 1: Appearance menu toggle', caption: 'Switch on Liquid Glass Windows or Menu Bar straight from the Omarchy Appearance menu.' },
+        { label: '02 Windows', src: 'assets/media/stories/omarchy-2.webp', alt: 'Omarchy Liquid Glass step 2: refracted frosted bar and floating windows', caption: 'Patched HyprGlass shaders, directional rim catchlights, and traffic-light controls.' },
+        { label: '03 Dock', src: 'assets/media/stories/omarchy-3.webp', alt: 'Omarchy Liquid Glass step 3: floating dock and Quick Settings toggles', caption: 'Floating glass dock and Quickshell toggles synced to your active Omarchy theme accent.' }
+      ]
+    },
+    javagame: {
+      theme: 'dark',
+      title: '2D Java Game',
+      desc: 'Tile-based 2D adventure game written in Java and Maven with a custom GamePanel loop, TileManager map loader, tile and object collision detection, sound engine, and HUD.',
+      stack: 'Java · Maven · Swing / AWT',
+      repo: 'https://gitlab.com/Fred-Dev77/2D-Java-Game',
+      steps: [
+        { label: '01 Explore', src: 'assets/media/stories/javagame-1.webp', alt: '2D Java Game step 1: exploring tile-based world01 map', caption: 'Navigate the tile-based world01 map rendered inside a 60 FPS GamePanel loop.' },
+        { label: '02 Collect', src: 'assets/media/stories/javagame-2.webp', alt: '2D Java Game step 2: collision checking and collecting a key', caption: 'CollisionChecker triggers object pickups, audio cues, and HUD key counts.' },
+        { label: '03 Unlock', src: 'assets/media/stories/javagame-3.webp', alt: '2D Java Game step 3: unlocking the door to the chest', caption: 'Use collected keys to open locked doors and reach the treasure chest.' }
+      ]
+    },
+    afrihack: {
+      theme: 'light',
+      title: 'Royal Square Financial (AfriHack)',
+      desc: 'Kotlin Multiplatform and Compose mobile build for Android and iOS created during AfriHack (Sep 2026), featuring hardware biometrics, SecureVault PIN, claims hub, and SOS evidence capture.',
+      stack: 'Kotlin Multiplatform · Compose Multiplatform · BiometricPrompt · Android & iOS',
+      repo: null,
+      note: 'Team hackathon build · Sep 2026',
+      steps: [
+        { label: '01 Vault', src: 'assets/media/stories/afrihack-1.webp', alt: 'Royal Square Financial step 1: biometric prompt and SecureVault PIN', caption: 'Unlock the policyholder portal with hardware BiometricPrompt or SecureVault PIN.' },
+        { label: '02 Claims', src: 'assets/media/stories/afrihack-2.webp', alt: 'Royal Square Financial step 2: policyholder dashboard and claims hub', caption: 'Check active cover, file claims, open documents, or launch SOS from one screen.' },
+        { label: '03 SOS', src: 'assets/media/stories/afrihack-3.webp', alt: 'Royal Square Financial step 3: SOS camera, audio, and GPS evidence capture', caption: 'Capture timestamped photos, a voice note, and GPS coordinates inside the SOS flow.' }
+      ]
+    }
+  };
+
+  const tablist = document.getElementById('proj-tablist');
+  const tabs = Array.from(tablist.querySelectorAll('.proj-tab'));
+  const panel = document.getElementById('proj-stage');
+  const slides = [0, 1, 2].map(i => document.getElementById('slide-' + i));
+  const segs = Array.from(panel.querySelectorAll('.story-seg'));
+  const stepBtns = Array.from(panel.querySelectorAll('.story-step-btn'));
+  const playBtn = document.getElementById('story-play');
+  const iconPause = document.getElementById('icon-pause');
+  const iconPlay = document.getElementById('icon-play');
+  const captionEl = document.getElementById('story-caption');
+  const titleEl = document.getElementById('stage-title');
+  const descEl = document.getElementById('stage-desc');
+  const stackEl = document.getElementById('stage-stack');
+  const repoEl = document.getElementById('stage-repo');
+  const noteEl = document.getElementById('stage-note');
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STEP_MS = 3800;
+  let currentKey = 'bracelet';
+  let currentStep = 0;
+  let playing = !prefersReduced;
+  let timer = null;
+
+  function clearTimer() {
+    if (timer) { clearTimeout(timer); timer = null; }
+  }
+
+  function renderStep(idx) {
+    const proj = PROJECTS[currentKey];
+    currentStep = idx;
+    slides.forEach((img, i) => img.classList.toggle('is-active', i === idx));
+    stepBtns.forEach((btn, i) => {
+      if (i === idx) btn.setAttribute('aria-current', 'step');
+      else btn.removeAttribute('aria-current');
+    });
+    segs.forEach((seg, i) => {
+      seg.classList.remove('is-active', 'is-done');
+      if (i < idx) seg.classList.add('is-done');
+    });
+    // Force reflow so the active progress bar animates cleanly from 0%
+    void segs[idx].offsetWidth;
+    segs[idx].classList.add('is-active');
+    captionEl.textContent = proj.steps[idx].caption;
+
+    clearTimer();
+    if (playing) {
+      timer = setTimeout(() => renderStep((currentStep + 1) % 3), STEP_MS);
+    }
+  }
+
+  function syncPlayState() {
+    panel.classList.toggle('is-paused', !playing);
+    playBtn.setAttribute('aria-pressed', String(!playing));
+    playBtn.setAttribute('aria-label', playing ? 'Pause walkthrough' : 'Play walkthrough');
+    iconPause.hidden = !playing;
+    iconPlay.hidden = playing;
+    if (playing) renderStep(currentStep);
+    else clearTimer();
+  }
+
+  function selectProject(key) {
+    if (!PROJECTS[key] || key === currentKey) return;
+    currentKey = key;
+    const proj = PROJECTS[key];
+    tabs.forEach(t => {
+      const sel = t.dataset.project === key;
+      t.setAttribute('aria-pressed', String(sel));
+    });
+    panel.dataset.stageTheme = proj.theme || 'dark';
+    panel.classList.add('is-swapping');
+    setTimeout(() => {
+      proj.steps.forEach((st, i) => {
+        slides[i].src = st.src;
+        slides[i].alt = st.alt;
+        stepBtns[i].textContent = st.label;
+      });
+      titleEl.textContent = proj.title;
+      descEl.textContent = proj.desc;
+      stackEl.textContent = proj.stack;
+      if (proj.repo) {
+        repoEl.href = proj.repo;
+        repoEl.hidden = false;
+        noteEl.hidden = true;
+      } else {
+        repoEl.hidden = true;
+        noteEl.textContent = proj.note || 'Private repository';
+        noteEl.hidden = false;
+      }
+      renderStep(0);
+      panel.classList.remove('is-swapping');
+    }, 110);
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => selectProject(tab.dataset.project));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = tabs[(idx + 1) % tabs.length];
+        next.focus();
+        selectProject(next.dataset.project);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+        prev.focus();
+        selectProject(prev.dataset.project);
+      }
+    });
+  });
+
+  stepBtns.forEach(btn => {
+    btn.addEventListener('click', () => renderStep(Number(btn.dataset.step)));
+  });
+
+  playBtn.addEventListener('click', () => {
+    playing = !playing;
+    syncPlayState();
+  });
+
+  // Pause auto-advance while off-screen
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) clearTimer();
+      else if (playing && !timer) renderStep(currentStep);
+    }, { threshold: 0.2 });
+    io.observe(panel);
+  }
+
+  // Initialise cleanly
+  syncPlayState();
+})();
+</script>
 </body>
 </html>
